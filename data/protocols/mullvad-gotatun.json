@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "mullvad-gotatun",
+  "name": "GotaTun",
+  "provider_id": "mullvad",
+  "deployments": ["Mullvad VPN", "Open-source GotaTun library"],
+  "scope": "adjacent",
+  "kind": "protocol_implementation",
+  "introduced": {"value": "2025-12-19", "precision": "day", "notes": "Public announcement and initial beta deployment date."},
+  "status": "active",
+  "purposes": ["implementation_safety", "general_performance", "mobile_efficiency"],
+  "technical": {
+    "base_protocols": ["WireGuard"],
+    "transports": ["UDP"],
+    "obfuscation": "none_documented",
+    "cryptography_summary": "Implements the WireGuard protocol in Rust; it does not introduce a separate cryptographic protocol.",
+    "post_quantum": {"status": "not_applicable", "mechanism": null, "claim_status": "not_applicable"},
+    "design_notes": ["Developed to replace platform-specific WireGuard implementations with a shared Rust codebase.", "Tracked as adjacent so implementation diversity is not miscounted as protocol diversity."]
+  },
+  "availability": {"platforms": ["windows", "macos", "linux", "android"], "rollout": "limited", "external_use": "open_implementation", "notes": ["Platform rollout has been staged and should be rechecked against release notes each cycle."]},
+  "transparency": {"source_status": "full", "specification_status": "public", "repositories": [{"url": "https://github.com/mullvad/gotatun", "license": "MPL-2.0", "scope": "Rust WireGuard implementation"}], "notes": ["The implementation and its audit report are public."]},
+  "verification": {"audit_status": "published_dedicated", "audit_ids": ["gotatun-2026-assured"], "notes": ["Assured reviewed v0.2.0; two low findings and nine notes were reported. DAITA, the CLI, and most dependencies were excluded."]},
+  "maintenance": {"status": "active", "latest_material_update": "2026-03-06", "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Repository, staged rollout material, and the dedicated Assured report were checked."},
+  "summary": "Mullvad's open Rust implementation of WireGuard, independently reviewed in 2026 and tracked as an implementation rather than a new protocol.",
+  "caveats": ["The audit applies to v0.2.0 and its stated scope.", "Platform coverage is changing and should be verified from current release notes.", "GotaTun must not be added to core tunnel-protocol counts."],
+  "evidence": {"/name": ["mullvad-gotatun-launch"], "/introduced": ["mullvad-gotatun-launch"], "/technical": ["mullvad-gotatun-github", "wireguard-protocol"], "/availability": ["mullvad-gotatun-launch", "mullvad-platforms"], "/transparency": ["mullvad-gotatun-github"], "/verification": ["mullvad-gotatun-audit-2026"], "/maintenance": ["mullvad-gotatun-github", "mullvad-gotatun-audit-2026"]}
+}

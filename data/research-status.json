@@ -1,0 +1,284 @@
+{
+  "as_of": "2026-07-13",
+  "entries": [
+    {
+      "id": "adguard-trusttunnel",
+      "name": "TrustTunnel",
+      "disposition": "included",
+      "record_id": "adguard-trusttunnel",
+      "reason": "Named, open, specified tunnel protocol originally developed for AdGuard VPN.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["trusttunnel-launch-2026", "trusttunnel-github"]
+    },
+    {
+      "id": "amnezia-amneziawg",
+      "name": "AmneziaWG",
+      "disposition": "included",
+      "record_id": "amnezia-amneziawg",
+      "reason": "Material open WireGuard wire-format/obfuscation variant with self-hosting.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["amnezia-docs", "amnezia-github"]
+    },
+    {
+      "id": "astrill-openweb",
+      "name": "OpenWeb",
+      "disposition": "included",
+      "record_id": "astrill-openweb",
+      "reason": "Current named proprietary Astrill tunnel.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["astrill-protocols"]
+    },
+    {
+      "id": "astrill-stealthvpn",
+      "name": "Astrill StealthVPN",
+      "disposition": "included",
+      "record_id": "astrill-stealthvpn",
+      "reason": "Current named proprietary OpenVPN-inspired obfuscated variant.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["astrill-protocols"]
+    },
+    {
+      "id": "expressvpn-lightway",
+      "name": "Lightway",
+      "disposition": "included",
+      "record_id": "expressvpn-lightway",
+      "reason": "Distinct open tunnel protocol with multiple dedicated public audits.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["express-lightway-page", "express-lightway-github"]
+    },
+    {
+      "id": "gendigital-mimic",
+      "name": "Mimic",
+      "disposition": "included",
+      "record_id": "gendigital-mimic",
+      "reason": "Shared proprietary protocol with multiple confirmed Gen Digital brand deployments and a dedicated audit.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["norton-protocols", "avast-mimic", "avg-mimic", "norton-mimic-audit-2025"]
+    },
+    {
+      "id": "hideme-bolt",
+      "name": "hide.me Bolt",
+      "disposition": "included_adjacent",
+      "record_id": "hideme-bolt",
+      "reason": "Provider-developed transport accelerator often described alongside protocols, but not a standalone VPN tunnel.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["hideme-bolt"]
+    },
+    {
+      "id": "hotspotshield-hydra",
+      "name": "Hydra",
+      "disposition": "included",
+      "record_id": "hotspotshield-hydra",
+      "reason": "Current proprietary tunnel protocol.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["hotspot-hydra"]
+    },
+    {
+      "id": "keepsolid-wise",
+      "name": "KeepSolid Wise",
+      "disposition": "included",
+      "record_id": "keepsolid-wise",
+      "reason": "Named provider-exclusive OpenVPN-based masking variant.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["keepsolid-wise"]
+    },
+    {
+      "id": "mullvad-daita",
+      "name": "DAITA",
+      "disposition": "included_adjacent",
+      "record_id": "mullvad-daita",
+      "reason": "Traffic-analysis defense layered over WireGuard, not a tunnel protocol.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["mullvad-daita", "maybenot-github"]
+    },
+    {
+      "id": "mullvad-gotatun",
+      "name": "GotaTun",
+      "disposition": "included_adjacent",
+      "record_id": "mullvad-gotatun",
+      "reason": "Rust implementation of WireGuard, not a new wire protocol.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["mullvad-gotatun-launch", "mullvad-gotatun-github"]
+    },
+    {
+      "id": "mullvad-lwo",
+      "name": "Lightweight WireGuard Obfuscation",
+      "disposition": "included",
+      "record_id": "mullvad-lwo",
+      "reason": "Named selectable provider-developed obfuscation transport around WireGuard.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["mullvad-lwo"]
+    },
+    {
+      "id": "mullvad-quic-obfuscation",
+      "name": "Mullvad QUIC obfuscation",
+      "disposition": "included",
+      "record_id": "mullvad-quic-obfuscation",
+      "reason": "Named selectable MASQUE transport around WireGuard.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["mullvad-quic", "rfc9298"]
+    },
+    {
+      "id": "nordvpn-nordlynx",
+      "name": "NordLynx",
+      "disposition": "included",
+      "record_id": "nordvpn-nordlynx",
+      "reason": "Provider-specific WireGuard deployment with a proprietary double-NAT privacy layer.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["nord-protocols-2026"]
+    },
+    {
+      "id": "nordvpn-nordwhisper",
+      "name": "NordWhisper",
+      "disposition": "included",
+      "record_id": "nordvpn-nordwhisper",
+      "reason": "Distinct named web-tunnel protocol for restricted networks.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["nordwhisper-launch-2025"]
+    },
+    {
+      "id": "privatevpn-stealthvpn",
+      "name": "PrivateVPN StealthVPN",
+      "disposition": "included",
+      "record_id": "privatevpn-stealthvpn",
+      "reason": "Named provider stack combining OpenVPN and Shadowsocks.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["privatevpn-stealth"]
+    },
+    {
+      "id": "proton-stealth",
+      "name": "Stealth",
+      "disposition": "included",
+      "record_id": "proton-stealth",
+      "reason": "Named WireGuard-over-obfuscated-TLS provider variant.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["proton-stealth-2022", "proton-protocols"]
+    },
+    {
+      "id": "purevpn-quantum-keys",
+      "name": "PureVPN quantum-resistant keys",
+      "disposition": "included_adjacent",
+      "record_id": "purevpn-quantum-keys",
+      "reason": "Cryptographic extension to OpenVPN, not a new protocol.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["purevpn-pq"]
+    },
+    {
+      "id": "surfshark-dausos",
+      "name": "Dausos",
+      "disposition": "included",
+      "record_id": "surfshark-dausos",
+      "reason": "Distinct proprietary tunnel protocol in public beta with a dedicated audit summary.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["surf-dausos-launch-2026", "surf-dausos-audit-2026"]
+    },
+    {
+      "id": "tunnelbear-ghostbear",
+      "name": "GhostBear",
+      "disposition": "included",
+      "record_id": "tunnelbear-ghostbear",
+      "reason": "Stable named selectable obfuscation layer, retained as an obfuscation transport rather than a full protocol.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["tunnelbear-ghostbear"]
+    },
+    {
+      "id": "vyprvpn-chameleon",
+      "name": "Chameleon",
+      "disposition": "included",
+      "record_id": "vyprvpn-chameleon",
+      "reason": "Material proprietary OpenVPN metadata-scrambling variant.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["vypr-chameleon"]
+    },
+    {
+      "id": "windscribe-stealth",
+      "name": "Windscribe Stealth",
+      "disposition": "included",
+      "record_id": "windscribe-stealth",
+      "reason": "Named OpenVPN-over-TLS stack using stunnel.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["wind-handbook"]
+    },
+    {
+      "id": "windscribe-wstunnel",
+      "name": "Windscribe WStunnel",
+      "disposition": "included",
+      "record_id": "windscribe-wstunnel",
+      "reason": "Named OpenVPN-over-WebSockets stack.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["wind-wstunnel", "wind-handbook"]
+    },
+    {
+      "id": "xvpn-everest",
+      "name": "Everest",
+      "disposition": "included",
+      "record_id": "xvpn-everest",
+      "reason": "Provider-developed proprietary protocol family, retained with unknown technical fields where public documentation is sparse.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["xvpn-protocols"]
+    },
+    {
+      "id": "surfshark-camouflage",
+      "name": "Surfshark Camouflage Mode",
+      "disposition": "excluded",
+      "record_id": null,
+      "reason": "A mode/feature rather than a separately documented provider-developed protocol; reassess if a technical specification appears.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": []
+    },
+    {
+      "id": "ipvanish-scramble",
+      "name": "IPVanish Scramble",
+      "disposition": "excluded",
+      "record_id": null,
+      "reason": "OpenVPN obfuscation option without enough public evidence of a stable distinct protocol design.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": []
+    },
+    {
+      "id": "hma-mimic",
+      "name": "HMA Mimic",
+      "disposition": "consolidated",
+      "record_id": "gendigital-mimic",
+      "reason": "Mimic is modeled once as a Gen Digital technology; HMA deployment was not confirmed in current first-party material during this pass.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": ["norton-mimic-audit-2025"]
+    },
+    {
+      "id": "kelvpn-dap-sdk",
+      "name": "KelVPN DAP SDK protocol",
+      "disposition": "watchlist",
+      "record_id": null,
+      "reason": "First-party claim located, but architecture, deployment maturity, source relationship, and consumer-provider scope need deeper verification.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": []
+    },
+    {
+      "id": "obscura-two-party-vpn",
+      "name": "Obscura two-party VPN protocol",
+      "disposition": "watchlist",
+      "record_id": null,
+      "reason": "Potentially in scope as a provider-developed multi-party design; requires a dedicated primary-source review.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": []
+    },
+    {
+      "id": "privadovpn-scramble",
+      "name": "PrivadoVPN Scramble",
+      "disposition": "watchlist",
+      "record_id": null,
+      "reason": "Confirm whether this is a stable provider-developed transport or only a product-mode label.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": []
+    },
+    {
+      "id": "psiphon-protocol-stack",
+      "name": "Psiphon protocol stack",
+      "disposition": "excluded",
+      "record_id": null,
+      "reason": "Censorship-circumvention system rather than a consumer VPN-provider-developed named alternative protocol under the current scope.",
+      "last_reviewed": "2026-07-13",
+      "source_ids": []
+    }
+  ]
+}

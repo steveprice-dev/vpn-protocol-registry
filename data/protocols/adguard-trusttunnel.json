@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "adguard-trusttunnel",
+  "name": "TrustTunnel",
+  "provider_id": "adguard",
+  "deployments": ["AdGuard VPN", "TrustTunnel reference implementation"],
+  "scope": "core",
+  "kind": "tunnel_protocol",
+  "introduced": {"value": "2026-01-22", "precision": "day", "notes": "Public name and open-source release; the design was used earlier by AdGuard VPN."},
+  "status": "active",
+  "purposes": ["restricted_networks", "mobile_efficiency", "transport_reliability"],
+  "technical": {
+    "base_protocols": ["HTTP tunnel"],
+    "transports": ["HTTP/2 over TLS", "HTTP/3 over QUIC"],
+    "obfuscation": "built_in",
+    "cryptography_summary": "Uses the security properties of the selected TLS or QUIC transport; the public specification defines the tunnel framing and session behavior.",
+    "post_quantum": {"status": "none_documented", "mechanism": null, "claim_status": "documented_fact"},
+    "design_notes": ["Designed to resemble ordinary web traffic.", "The public project includes a specification plus client and server reference implementations."]
+  },
+  "availability": {"platforms": ["windows", "macos", "linux", "android", "ios", "server"], "rollout": "general", "external_use": "self_hostable", "notes": ["The reference implementation can be deployed independently of the commercial service."]},
+  "transparency": {"source_status": "full", "specification_status": "public", "repositories": [{"url": "https://github.com/TrustTunnel/TrustTunnel", "license": "Apache-2.0", "scope": "Specification and reference client/server implementation"}], "notes": ["This is one of the few provider-originated designs with a public specification and reusable server."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["No dedicated public third-party protocol assessment was located by the verification date."]},
+  "maintenance": {"status": "active", "latest_material_update": "2026-01-22", "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Current public repository and launch documentation were checked."},
+  "summary": "An open HTTP/2- and HTTP/3-based tunneling protocol created from AdGuard VPN's in-house design and released for independent deployment.",
+  "caveats": ["The public release date is not the date the underlying design first entered AdGuard VPN.", "Transport resemblance is a design goal, not a guarantee of censorship resistance in every network."],
+  "evidence": {"/name": ["trusttunnel-launch-2026"], "/introduced": ["trusttunnel-launch-2026", "adguard-protocol"], "/technical": ["trusttunnel-github"], "/availability": ["trusttunnel-github", "trusttunnel-launch-2026"], "/transparency": ["trusttunnel-github"], "/verification": ["trusttunnel-github"], "/maintenance": ["trusttunnel-github"]}
+}

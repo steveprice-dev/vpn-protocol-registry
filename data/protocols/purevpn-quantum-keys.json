@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "purevpn-quantum-keys",
+  "name": "Quantum-resistant encryption keys",
+  "provider_id": "purevpn",
+  "deployments": ["PureVPN"],
+  "scope": "adjacent",
+  "kind": "cryptographic_extension",
+  "introduced": {"value": "2022", "precision": "year", "notes": "Year of PureVPN's public announcement."},
+  "status": "active",
+  "purposes": ["post_quantum"],
+  "technical": {
+    "base_protocols": ["OpenVPN", "Quantum Origin key generation"],
+    "transports": ["OpenVPN transport"],
+    "obfuscation": "none_documented",
+    "cryptography_summary": "The provider describes quantum-generated or quantum-resistant encryption keys for OpenVPN; this is a key-generation extension, not evidence of a standardized post-quantum key-exchange protocol.",
+    "post_quantum": {"status": "claimed", "mechanism": "Quantum Origin-generated keys used with OpenVPN; no standardized post-quantum KEM is established by the cited source", "claim_status": "vendor_claim"},
+    "design_notes": ["Tracked because provider marketing may cause it to be misreported as a proprietary VPN protocol.", "Classified as adjacent to keep key-generation claims separate from tunnel-protocol design."]
+  },
+  "availability": {"platforms": ["unknown"], "rollout": "unknown", "external_use": "provider_exclusive", "notes": ["The public announcement does not provide a sufficiently precise current platform and rollout matrix."]},
+  "transparency": {"source_status": "closed", "specification_status": "partial_description", "repositories": [], "notes": ["No public implementation or complete cryptographic construction was located."]},
+  "verification": {"audit_status": "not_applicable", "audit_ids": [], "notes": ["This entry is not a standalone VPN protocol; the vendor's post-quantum framing is retained as a qualified claim."]},
+  "maintenance": {"status": "unclear", "latest_material_update": "2022-08-24", "last_verified": "2026-07-13", "next_review_due": "2027-01-09", "basis": "The original provider announcement remains public, but a current detailed rollout statement was not located."},
+  "summary": "PureVPN's provider-described use of quantum-generated encryption keys with OpenVPN, tracked as a cryptographic extension rather than a proprietary tunnel protocol.",
+  "caveats": ["Quantum-generated keys do not by themselves establish post-quantum-secure key exchange.", "The entry is excluded from core protocol statistics.", "Current deployment coverage is unclear."],
+  "evidence": {"/name": ["purevpn-pq"], "/introduced": ["purevpn-pq"], "/technical": ["purevpn-pq", "nist-fips203"], "/availability": ["purevpn-pq"], "/transparency": ["purevpn-pq"], "/verification": ["purevpn-pq"], "/maintenance": ["purevpn-pq"]}
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "mullvad-daita",
+  "name": "DAITA",
+  "provider_id": "mullvad",
+  "deployments": ["Mullvad VPN"],
+  "scope": "adjacent",
+  "kind": "traffic_analysis_defense",
+  "introduced": {"value": "2024-05-07", "precision": "day", "notes": "Public launch date for the feature."},
+  "status": "active",
+  "purposes": ["traffic_analysis_resistance"],
+  "technical": {
+    "base_protocols": ["WireGuard", "Maybenot"],
+    "transports": ["UDP"],
+    "obfuscation": "optional",
+    "cryptography_summary": "DAITA does not replace WireGuard cryptography; it changes traffic shape with padding, cover traffic, and packet-size or timing defenses.",
+    "post_quantum": {"status": "not_applicable", "mechanism": null, "claim_status": "not_applicable"},
+    "design_notes": ["Targets traffic-analysis classifiers rather than tunnel confidentiality.", "Uses the open Maybenot framework and is therefore categorized separately from provider tunnel protocols."]
+  },
+  "availability": {"platforms": ["windows", "macos", "linux", "android", "ios"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["Availability depends on compatible Mullvad servers and clients."]},
+  "transparency": {"source_status": "partial", "specification_status": "technical_overview", "repositories": [{"url": "https://github.com/mullvad/mullvadvpn-app", "license": "GPL-3.0", "scope": "Client integration"}, {"url": "https://github.com/maybenot-io/maybenot", "license": "MIT", "scope": "Traffic-analysis defense framework"}], "notes": ["Client and framework code are public; the complete production deployment is not represented by one standalone reference implementation."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["The public GotaTun assessment explicitly excluded DAITA code, so it is not reused as DAITA audit evidence."]},
+  "maintenance": {"status": "active", "latest_material_update": "2024-05-07", "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Current platform documentation, launch material, public code, and GotaTun audit exclusions were checked."},
+  "summary": "Mullvad's optional WireGuard traffic-analysis defense, built with Maybenot to add padding and cover traffic rather than define a new VPN tunnel.",
+  "caveats": ["DAITA is excluded from core protocol counts.", "Its bandwidth and latency costs depend on configuration and network conditions.", "The GotaTun audit must not be described as a DAITA audit."],
+  "evidence": {"/name": ["mullvad-daita"], "/introduced": ["mullvad-daita"], "/technical": ["mullvad-daita", "maybenot-github", "wireguard-protocol"], "/availability": ["mullvad-platforms"], "/transparency": ["mullvad-app-github", "maybenot-github"], "/verification": ["mullvad-gotatun-audit-2026"], "/maintenance": ["mullvad-platforms", "mullvad-app-github"]}
+}

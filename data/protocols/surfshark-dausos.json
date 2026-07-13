@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "surfshark-dausos",
+  "name": "Dausos",
+  "provider_id": "surfshark",
+  "deployments": ["Surfshark VPN beta"],
+  "scope": "core",
+  "kind": "tunnel_protocol",
+  "introduced": {"value": "2026-04-13", "precision": "day", "notes": "Public beta announcement date."},
+  "status": "beta",
+  "purposes": ["general_performance", "transport_reliability", "post_quantum", "restricted_networks"],
+  "technical": {
+    "base_protocols": ["Custom Dausos tunnel", "TLS 1.3-derived handshake"],
+    "transports": ["HTTPS over TLS 1.3 control channel", "UDP data channel"],
+    "obfuscation": "built_in",
+    "cryptography_summary": "Surfshark documents hybrid ML-KEM plus classical key agreement, ML-DSA authentication added after audit, and AEGIS-256X2 authenticated encryption.",
+    "post_quantum": {"status": "production", "mechanism": "Hybrid ML-KEM key establishment with ML-DSA authentication in the current beta", "claim_status": "independently_verified"},
+    "design_notes": ["The public Cure53 management summary covers architecture, cryptography, source review, and penetration testing.", "Cure53 recommended a formal specification and threat model; only a two-page public summary is available."]
+  },
+  "availability": {"platforms": ["macos"], "rollout": "beta", "external_use": "provider_exclusive", "notes": ["As verified, the beta is limited to the macOS App Store build and not the direct-download macOS app."]},
+  "transparency": {"source_status": "closed", "specification_status": "technical_overview", "repositories": [], "notes": ["Technical articles and an audit summary are public, but source and a formal implementable specification are not."]},
+  "verification": {"audit_status": "published_dedicated", "audit_ids": ["dausos-2026-cure53"], "notes": ["Cure53 reported ten findings: eight in scope at Medium or lower and two more severe hosting-environment issues classified out of scope; the majority were remediated and presented for verification."]},
+  "maintenance": {"status": "beta", "latest_material_update": "2026-06-17", "last_verified": "2026-07-13", "next_review_due": "2026-08-13", "basis": "Launch, support, test methodology, technical update, latest beta update, and public Cure53 summary were checked."},
+  "summary": "Surfshark's closed post-quantum-oriented tunnel protocol, launched as a limited macOS beta in 2026 with a public Cure53 management summary.",
+  "caveats": ["Beta status and platform coverage can change quickly.", "The public audit document is only a management summary and omits detailed tickets and the exact severity distribution.", "A formal public specification and threat model were not available at verification time."],
+  "evidence": {"/name": ["surf-dausos-launch-2026"], "/introduced": ["surf-dausos-launch-2026"], "/technical": ["surf-dausos-tech-2026", "surf-dausos-update-2026", "surf-dausos-audit-2026", "nist-fips203"], "/availability": ["surf-dausos-support-2026", "surf-dausos-update-2026"], "/transparency": ["surf-dausos-audit-2026", "surf-dausos-tech-2026"], "/verification": ["surf-dausos-audit-2026"], "/maintenance": ["surf-dausos-update-2026", "surf-dausos-test-2026"]}
+}

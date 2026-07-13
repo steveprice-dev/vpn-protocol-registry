@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "vyprvpn-chameleon",
+  "name": "Chameleon",
+  "provider_id": "vyprvpn",
+  "deployments": ["VyprVPN"],
+  "scope": "core",
+  "kind": "branded_protocol_variant",
+  "introduced": {"value": null, "precision": "unknown", "notes": "The current official overview does not establish a sufficiently reliable first-release date."},
+  "status": "active",
+  "purposes": ["restricted_networks", "censorship_circumvention"],
+  "technical": {
+    "base_protocols": ["OpenVPN"],
+    "transports": ["TCP", "UDP"],
+    "obfuscation": "primary_purpose",
+    "cryptography_summary": "Keeps OpenVPN encryption while scrambling recognizable packet metadata with a proprietary layer.",
+    "post_quantum": {"status": "none_documented", "mechanism": null, "claim_status": "vendor_claim"},
+    "design_notes": ["Targets deep-packet-inspection systems that recognize ordinary OpenVPN metadata.", "The differentiating scrambling mechanism is not public."]
+  },
+  "availability": {"platforms": ["windows", "macos", "android", "ios", "router"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["The provider documents broad app and router availability."]},
+  "transparency": {"source_status": "base_only", "specification_status": "partial_description", "repositories": [], "notes": ["OpenVPN is public; the Chameleon scrambling layer is proprietary."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["No dedicated public Chameleon protocol assessment was located; other VyprVPN audits are not substituted."]},
+  "maintenance": {"status": "active", "latest_material_update": null, "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Current official Chameleon documentation was checked."},
+  "summary": "VyprVPN's proprietary OpenVPN variant that scrambles recognizable packet metadata for use on networks that identify or block conventional VPN traffic.",
+  "caveats": ["Only the OpenVPN base is public.", "Provider anti-censorship claims are not a substitute for a public dedicated assessment."],
+  "evidence": {"/name": ["vypr-chameleon"], "/introduced": ["vypr-chameleon"], "/technical": ["vypr-chameleon"], "/availability": ["vypr-chameleon"], "/transparency": ["vypr-chameleon"], "/verification": ["vypr-chameleon"], "/maintenance": ["vypr-chameleon"]}
+}

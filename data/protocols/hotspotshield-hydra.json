@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "hotspotshield-hydra",
+  "name": "Hydra",
+  "provider_id": "hotspotshield",
+  "deployments": ["Hotspot Shield"],
+  "scope": "core",
+  "kind": "tunnel_protocol",
+  "introduced": {"value": null, "precision": "unknown", "notes": "The checked official sources did not establish a reliable first-release date."},
+  "status": "active",
+  "purposes": ["general_performance", "long_distance_performance", "transport_reliability"],
+  "technical": {
+    "base_protocols": ["Proprietary tunnel"],
+    "transports": ["TCP", "UDP"],
+    "obfuscation": "unknown",
+    "cryptography_summary": "The provider describes a proprietary secure tunnel, but the public material checked is insufficient to independently reconstruct its handshake and cryptographic composition.",
+    "post_quantum": {"status": "none_documented", "mechanism": null, "claim_status": "vendor_claim"},
+    "design_notes": ["Hotspot Shield emphasizes connection speed and long-distance performance.", "Marketing references to patented or proprietary technology are not treated as independent technical validation."]
+  },
+  "availability": {"platforms": ["windows", "macos", "android", "ios"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["Current Hotspot Shield documentation presents Hydra as an in-product option."]},
+  "transparency": {"source_status": "closed", "specification_status": "partial_description", "repositories": [], "notes": ["No public source or implementable protocol specification was located."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["Hotspot Shield describes broader audit practices, but no dedicated public Hydra protocol report was located."]},
+  "maintenance": {"status": "active", "latest_material_update": null, "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Current Hydra product documentation and the provider's audit-policy page were checked."},
+  "summary": "Hotspot Shield's closed proprietary tunnel, primarily marketed for connection speed, reliability, and long-distance performance.",
+  "caveats": ["The detailed protocol design and current cryptographic construction are not publicly reviewable.", "Broader company or service audits are not counted as a dedicated Hydra audit."],
+  "evidence": {"/name": ["hotspot-hydra"], "/introduced": ["hotspot-hydra"], "/technical": ["hotspot-hydra"], "/availability": ["hotspot-hydra"], "/transparency": ["hotspot-hydra"], "/verification": ["hotspot-hydra-audit-policy"], "/maintenance": ["hotspot-hydra"]}
+}

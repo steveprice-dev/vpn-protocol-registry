@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "windscribe-stealth",
+  "name": "Stealth",
+  "provider_id": "windscribe",
+  "deployments": ["Windscribe"],
+  "scope": "core",
+  "kind": "branded_protocol_stack",
+  "introduced": {"value": null, "precision": "unknown", "notes": "No defensible first-release date was established from the current handbook."},
+  "status": "active",
+  "purposes": ["restricted_networks", "censorship_circumvention"],
+  "technical": {
+    "base_protocols": ["OpenVPN", "stunnel"],
+    "transports": ["TLS over TCP"],
+    "obfuscation": "primary_purpose",
+    "cryptography_summary": "Wraps OpenVPN in a TLS tunnel using stunnel, so the provider mode composes existing technologies rather than defining a new cryptographic handshake.",
+    "post_quantum": {"status": "none_documented", "mechanism": null, "claim_status": "documented_fact"},
+    "design_notes": ["Intended to make OpenVPN traffic resemble ordinary TLS.", "Classified as a branded stack to distinguish composition from a provider-invented tunnel protocol."]
+  },
+  "availability": {"platforms": ["windows", "macos", "linux", "android", "ios"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["The official handbook documents the mode in Windscribe apps."]},
+  "transparency": {"source_status": "base_only", "specification_status": "partial_description", "repositories": [], "notes": ["OpenVPN and stunnel are open; the provider's production configuration and integration are not published as a standalone implementation."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["No dedicated public assessment of Windscribe's Stealth stack was located."]},
+  "maintenance": {"status": "quietly_maintained", "latest_material_update": null, "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Current Windscribe handbook documentation was checked."},
+  "summary": "Windscribe's OpenVPN-over-stunnel mode, using an extra TLS layer to make VPN traffic resemble ordinary encrypted web transport.",
+  "caveats": ["Open component projects do not make the full provider deployment fully open.", "It is a composed transport stack rather than a new VPN cryptographic protocol."],
+  "evidence": {"/name": ["wind-handbook"], "/introduced": ["wind-handbook"], "/technical": ["wind-handbook"], "/availability": ["wind-handbook"], "/transparency": ["wind-handbook"], "/verification": ["wind-handbook"], "/maintenance": ["wind-handbook"]}
+}

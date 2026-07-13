@@ -1,0 +1,44 @@
+name: Correct an existing record
+description: Report a factual, classification, or sourcing problem.
+title: "Correction: "
+labels: ["correction", "needs-verification"]
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Record ID
+      placeholder: expressvpn-lightway
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Current claim and proposed correction
+      description: Quote the field or generated text, then state the smallest accurate correction.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Prefer first-party technical material, public code, standards, or complete audit reports. Include URLs and publication dates.
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Urgency
+      options:
+        - Material security or status error
+        - Current rollout or availability change
+        - Classification or wording correction
+        - Minor metadata correction
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I distinguished provider claims from independently verified facts.
+          required: true

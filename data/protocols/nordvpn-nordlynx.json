@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "nordvpn-nordlynx",
+  "name": "NordLynx",
+  "provider_id": "nordvpn",
+  "deployments": ["NordVPN"],
+  "scope": "core",
+  "kind": "branded_protocol_variant",
+  "introduced": {"value": "2019", "precision": "year", "notes": "Initial NordLynx release year stated in NordVPN's protocol history."},
+  "status": "active",
+  "purposes": ["general_performance", "privacy_address_management", "post_quantum"],
+  "technical": {
+    "base_protocols": ["WireGuard", "NordVPN double NAT address-management layer"],
+    "transports": ["UDP"],
+    "obfuscation": "none_documented",
+    "cryptography_summary": "Uses WireGuard for tunnel cryptography and a provider-specific double-NAT system to avoid storing a fixed relationship between assigned tunnel addresses and users.",
+    "post_quantum": {"status": "optional", "mechanism": "Additional NIST-standard post-quantum protection layer; exact composition is not recorded in the cited public overview", "claim_status": "vendor_claim"},
+    "design_notes": ["NordVPN explicitly states that WireGuard is open source while its double-NAT component is proprietary.", "Optional post-quantum protection is layered onto compatible NordLynx connections rather than redefining WireGuard itself."]
+  },
+  "availability": {"platforms": ["windows", "macos", "linux", "android", "ios", "router"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["The proprietary address-management component is tied to NordVPN's service."]},
+  "transparency": {"source_status": "base_only", "specification_status": "partial_description", "repositories": [{"url": "https://www.wireguard.com/", "license": "Multiple open-source licenses", "scope": "WireGuard base protocol and implementations only"}], "notes": ["NordVPN's double-NAT layer is not public, so NordLynx is not classified as fully open source."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["No dedicated public NordLynx protocol or double-NAT assessment was located; unrelated service audits do not satisfy this field."]},
+  "maintenance": {"status": "active", "latest_material_update": "2025-02-20", "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Current NordVPN protocol overview, post-quantum rollout statement, and WireGuard materials were checked."},
+  "summary": "NordVPN's WireGuard-based tunnel with a proprietary double-NAT address-management layer and optional provider-described post-quantum protection.",
+  "caveats": ["Only the WireGuard base is public; the differentiating double-NAT layer is not.", "Post-quantum status records the provider's documented rollout, not an independent protocol assessment."],
+  "evidence": {"/name": ["nord-protocols-2026"], "/introduced": ["nord-protocols-2026"], "/technical": ["nord-protocols-2026", "nord-pq-2025", "wireguard-protocol", "nist-fips203"], "/availability": ["nord-protocols-2026", "nord-pq-2025"], "/transparency": ["nord-protocols-2026", "wireguard-protocol"], "/verification": ["nord-protocols-2026"], "/maintenance": ["nord-protocols-2026", "nord-pq-2025"]}
+}

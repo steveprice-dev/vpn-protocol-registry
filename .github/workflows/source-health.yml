@@ -1,0 +1,29 @@
+name: Source health
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 7 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  check-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check source URL reachability
+        run: python3 scripts/check_sources.py --timeout 20 --json > source-health.json
+      - name: Print review queue
+        run: python3 scripts/review_queue.py --window 120
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-health
+          path: source-health.json
+          retention-days: 30
+      - name: Explain result semantics
+        run: echo "Reachability is triage only; factual review remains a human task."

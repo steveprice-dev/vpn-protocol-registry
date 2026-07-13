@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "proton-stealth",
+  "name": "Stealth",
+  "provider_id": "proton",
+  "deployments": ["Proton VPN"],
+  "scope": "core",
+  "kind": "branded_protocol_variant",
+  "introduced": {"value": "2022-10-06", "precision": "day", "notes": "Public launch-announcement date."},
+  "status": "active",
+  "purposes": ["restricted_networks", "censorship_circumvention"],
+  "technical": {
+    "base_protocols": ["WireGuard"],
+    "transports": ["TLS over TCP"],
+    "obfuscation": "primary_purpose",
+    "cryptography_summary": "Encapsulates WireGuard traffic in an obfuscated TLS transport intended to resemble ordinary HTTPS while retaining WireGuard tunnel cryptography.",
+    "post_quantum": {"status": "none_documented", "mechanism": null, "claim_status": "documented_fact"},
+    "design_notes": ["Designed for networks that detect or block ordinary VPN traffic.", "Open Proton client applications expose client-side behavior, but the full production protocol and server are not published as a standalone implementation."]
+  },
+  "availability": {"platforms": ["windows", "macos", "android", "ios"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["Current Proton protocol documentation lists broad app support; router use is not encoded for Stealth."]},
+  "transparency": {"source_status": "partial", "specification_status": "partial_description", "repositories": [{"url": "https://github.com/ProtonVPN", "license": "Repository-specific open-source licenses", "scope": "Proton VPN client applications"}], "notes": ["Open applications are not equivalent to a public standalone Stealth server or formal protocol specification."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["Public application audits do not substitute for a dedicated Stealth protocol assessment; no such report was located."]},
+  "maintenance": {"status": "active", "latest_material_update": "2022-10-06", "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Launch article, current protocol documentation, and current open-source overview were checked."},
+  "summary": "Proton VPN's WireGuard-over-obfuscated-TLS mode for restrictive networks, with public client code but no standalone public server or formal specification.",
+  "caveats": ["The source-status classification is partial, not full.", "No public dedicated protocol audit was found; application-level audits should be described separately."],
+  "evidence": {"/name": ["proton-stealth-2022"], "/introduced": ["proton-stealth-2022"], "/technical": ["proton-stealth-2022", "proton-protocols", "wireguard-protocol"], "/availability": ["proton-protocols"], "/transparency": ["proton-open-source-2025"], "/verification": ["proton-open-source-2025", "proton-protocols"], "/maintenance": ["proton-protocols", "proton-open-source-2025"]}
+}

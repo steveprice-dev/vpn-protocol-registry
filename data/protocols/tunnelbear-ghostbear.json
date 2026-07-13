@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "tunnelbear-ghostbear",
+  "name": "GhostBear",
+  "provider_id": "tunnelbear",
+  "deployments": ["TunnelBear"],
+  "scope": "core",
+  "kind": "obfuscation_transport",
+  "introduced": {"value": null, "precision": "unknown", "notes": "No defensible first-release date was established from the current support source."},
+  "status": "active",
+  "purposes": ["restricted_networks", "censorship_circumvention"],
+  "technical": {
+    "base_protocols": ["TunnelBear VPN tunnel"],
+    "transports": ["Obfuscated provider transport"],
+    "obfuscation": "primary_purpose",
+    "cryptography_summary": "GhostBear changes the appearance of VPN traffic and relies on TunnelBear's underlying tunnel for confidentiality; detailed protocol mechanics are not public.",
+    "post_quantum": {"status": "not_applicable", "mechanism": null, "claim_status": "not_applicable"},
+    "design_notes": ["Intended only when networks interfere with ordinary VPN connections.", "Not supported on iOS and not available in TunnelBear 5 for macOS according to the cited support article."]
+  },
+  "availability": {"platforms": ["windows", "macos", "android"], "rollout": "limited", "external_use": "provider_exclusive", "notes": ["macOS support applies to TunnelBear 4, not version 5; iOS is unsupported."]},
+  "transparency": {"source_status": "closed", "specification_status": "partial_description", "repositories": [], "notes": ["No public source or implementable GhostBear specification was located."]},
+  "verification": {"audit_status": "published_related", "audit_ids": ["tunnelbear-2024-cure53"], "notes": ["TunnelBear's broad 2024 Cure53 assessment is related service evidence, not a dedicated GhostBear protocol audit."]},
+  "maintenance": {"status": "quietly_maintained", "latest_material_update": "2023-03-22", "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Current support material and the latest normalized public TunnelBear assessment were checked."},
+  "summary": "TunnelBear's closed traffic-obfuscation mode for restrictive networks, layered on the provider's tunnel and available only on selected app versions and platforms.",
+  "caveats": ["The 2024 Cure53 report is related evidence, not a dedicated GhostBear design audit.", "Platform support is version-sensitive.", "GhostBear is an obfuscation layer rather than a separate cryptographic tunnel."],
+  "evidence": {"/name": ["tunnelbear-ghostbear"], "/introduced": ["tunnelbear-ghostbear"], "/technical": ["tunnelbear-ghostbear"], "/availability": ["tunnelbear-ghostbear"], "/transparency": ["tunnelbear-ghostbear"], "/verification": ["tunnelbear-audit-2024"], "/maintenance": ["tunnelbear-ghostbear", "tunnelbear-audit-2024"]}
+}

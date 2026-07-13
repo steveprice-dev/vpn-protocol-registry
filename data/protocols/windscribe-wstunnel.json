@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "windscribe-wstunnel",
+  "name": "WStunnel",
+  "provider_id": "windscribe",
+  "deployments": ["Windscribe"],
+  "scope": "core",
+  "kind": "branded_protocol_stack",
+  "introduced": {"value": null, "precision": "unknown", "notes": "The dated support article is not assumed to be the original product-introduction date."},
+  "status": "active",
+  "purposes": ["restricted_networks", "censorship_circumvention"],
+  "technical": {
+    "base_protocols": ["OpenVPN", "WebSocket tunnel"],
+    "transports": ["WebSocket", "TCP"],
+    "obfuscation": "primary_purpose",
+    "cryptography_summary": "Carries OpenVPN through a WebSocket tunnel; OpenVPN remains the VPN cryptographic protocol.",
+    "post_quantum": {"status": "none_documented", "mechanism": null, "claim_status": "documented_fact"},
+    "design_notes": ["Used when conventional VPN transports are blocked but WebSocket connections are permitted.", "Classified as a branded stack rather than a newly invented cryptographic protocol."]
+  },
+  "availability": {"platforms": ["windows", "macos", "linux", "android", "ios"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["Windscribe documents WStunnel for desktop and mobile applications."]},
+  "transparency": {"source_status": "base_only", "specification_status": "partial_description", "repositories": [], "notes": ["The component concepts are public, but the production integration is not published as a complete reference deployment."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["No dedicated public assessment of Windscribe's WStunnel integration was located."]},
+  "maintenance": {"status": "active", "latest_material_update": "2025-10-28", "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Current WStunnel support article and protocol handbook were checked."},
+  "summary": "Windscribe's OpenVPN-over-WebSocket mode for networks where ordinary VPN transports are blocked but web-style socket traffic remains usable.",
+  "caveats": ["The support-article date is not treated as the original launch date.", "WStunnel is a transport composition, not a separate VPN cryptographic protocol."],
+  "evidence": {"/name": ["wind-wstunnel"], "/introduced": ["wind-wstunnel"], "/technical": ["wind-wstunnel", "wind-handbook"], "/availability": ["wind-wstunnel"], "/transparency": ["wind-wstunnel", "wind-handbook"], "/verification": ["wind-wstunnel"], "/maintenance": ["wind-wstunnel", "wind-handbook"]}
+}

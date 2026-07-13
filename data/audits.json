@@ -1,0 +1,203 @@
+{
+  "as_of": "2026-07-13",
+  "audits": [
+    {
+      "id": "amnezia-apps-2024-7asecurity",
+      "protocol_ids": ["amnezia-amneziawg"],
+      "auditor": "7ASecurity",
+      "report_date": "2024-07-01",
+      "fieldwork": "2024-06",
+      "scope_type": "application_source_and_pentest",
+      "public_report": true,
+      "source_id": "amnezia-audit-2024",
+      "reviewed_version": "AmneziaVPN Android and iOS applications; Android v4.6.0.1 is cited in findings",
+      "findings": {
+        "critical": null,
+        "high": null,
+        "medium": null,
+        "low": null,
+        "informational": null,
+        "summary": "The report lists four vulnerabilities and six hardening recommendations across the mobile applications."
+      },
+      "remediation": "Report recommended a later verification cycle; no blanket protocol remediation conclusion is recorded here.",
+      "exclusions": ["Not a dedicated AmneziaWG protocol-design or cryptography audit."],
+      "notes": "The AmneziaWG Android repository was a scope item, so this is related evidence only."
+    },
+    {
+      "id": "dausos-2026-cure53",
+      "protocol_ids": ["surfshark-dausos"],
+      "auditor": "Cure53",
+      "report_date": "2026-03-30",
+      "fieldwork": "2026-02 to 2026-03",
+      "scope_type": "protocol_architecture_cryptography_source_and_pentest",
+      "public_report": true,
+      "source_id": "surf-dausos-audit-2026",
+      "reviewed_version": "Not disclosed in the public management summary",
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "medium": null,
+        "low": null,
+        "informational": null,
+        "summary": "Eight in-scope findings were Medium severity or lower; two more severe hosting-environment findings were classified out of scope."
+      },
+      "remediation": "The majority were remediated and presented for verification; ML-DSA authentication was added as a post-audit fix.",
+      "exclusions": ["Only a two-page management summary is public.", "Detailed tickets and exact severity distribution are not public."],
+      "notes": "Cure53 recommended a formal specification, comprehensive threat model, and follow-up assessment."
+    },
+    {
+      "id": "gotatun-2026-assured",
+      "protocol_ids": ["mullvad-gotatun"],
+      "auditor": "Assured Security Consultants",
+      "report_date": "2026-02-17",
+      "fieldwork": "2026-01-19 to 2026-02-15",
+      "scope_type": "implementation_source_code_review",
+      "public_report": true,
+      "source_id": "mullvad-gotatun-audit-2026",
+      "reviewed_version": "GotaTun v0.2.0, commit 67de7d50fa9d6b83e64c6cee279b856f874c7f49",
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 2,
+        "informational": 9,
+        "summary": "Two low findings, nine notes, and one positive observation."
+      },
+      "remediation": "Both low-severity issues and several notes were fixed; Mullvad states fixes were generally available in v0.4.0.",
+      "exclusions": ["DAITA code", "gotatun-cli", "External dependencies except the tun crate"],
+      "notes": "This audit supports GotaTun only and is explicit evidence that DAITA was not in scope."
+    },
+    {
+      "id": "lightway-2021-cure53",
+      "protocol_ids": ["expressvpn-lightway"],
+      "auditor": "Cure53",
+      "report_date": "2021-08-10",
+      "fieldwork": "2021-03 to 2021-06",
+      "scope_type": "protocol_source_code_and_pentest",
+      "public_report": true,
+      "source_id": "cure53-lightway-2021",
+      "reviewed_version": "Original C Lightway Core and integrations",
+      "findings": {
+        "critical": 0,
+        "high": null,
+        "medium": null,
+        "low": null,
+        "informational": null,
+        "summary": "See the full report for the original severity distribution."
+      },
+      "remediation": "ExpressVPN reported remediation and Cure53 verification before publication.",
+      "exclusions": [],
+      "notes": "First dedicated public Lightway audit."
+    },
+    {
+      "id": "lightway-2022-cure53",
+      "protocol_ids": ["expressvpn-lightway"],
+      "auditor": "Cure53",
+      "report_date": "2023-02-27",
+      "fieldwork": "2022-10 to 2022-11",
+      "scope_type": "protocol_source_code_and_pentest",
+      "public_report": true,
+      "source_id": "cure53-lightway-2022",
+      "reviewed_version": "C implementation: server, client, shared libraries, and high-performance TUN driver",
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 5,
+        "informational": 4,
+        "summary": "Five low-severity and four informational issues."
+      },
+      "remediation": "All addressable issues were reported remediated and retested in February 2023.",
+      "exclusions": [],
+      "notes": "Second dedicated public Lightway audit."
+    },
+    {
+      "id": "lightway-rust-2024-cure53",
+      "protocol_ids": ["expressvpn-lightway"],
+      "auditor": "Cure53",
+      "report_date": "2024-12-03",
+      "fieldwork": "2024-10 to 2024-11",
+      "scope_type": "protocol_rust_source_and_pentest",
+      "public_report": true,
+      "source_id": "cure53-lightway-2024",
+      "reviewed_version": "Rust Lightway core, client/server, and wolfSSL bindings",
+      "findings": {
+        "critical": 0,
+        "high": 1,
+        "medium": 1,
+        "low": 1,
+        "informational": 2,
+        "summary": "Five findings total; the High finding was an unauthenticated-fragment server denial of service."
+      },
+      "remediation": "ExpressVPN states all findings were addressed and validated in a December 2024 retest.",
+      "exclusions": [],
+      "notes": "The public report's original severities are preserved rather than collapsed into post-remediation status."
+    },
+    {
+      "id": "lightway-rust-2024-praetorian",
+      "protocol_ids": ["expressvpn-lightway"],
+      "auditor": "Praetorian",
+      "report_date": "2024-12-20",
+      "fieldwork": "2024-09-16 to 2024-10-10; retest 2024-12-16 to 2024-12-17",
+      "scope_type": "protocol_rust_security_assessment",
+      "public_report": true,
+      "source_id": "praetorian-lightway-2024",
+      "reviewed_version": "Rust Lightway client, server, protocol, and wolfSSL use",
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 2,
+        "informational": 0,
+        "summary": "Two low-risk findings."
+      },
+      "remediation": "Both low-risk findings were fixed and verified in the December 2024 retest.",
+      "exclusions": [],
+      "notes": "Independent parallel assessment of the Rust rewrite."
+    },
+    {
+      "id": "mimic-2025-versprite",
+      "protocol_ids": ["gendigital-mimic"],
+      "auditor": "VerSprite",
+      "report_date": "2025-11-24",
+      "fieldwork": "2025-08-28 to 2025-09-26; retest 2025-11-11",
+      "scope_type": "protocol_source_design_and_runtime_review",
+      "public_report": true,
+      "source_id": "norton-mimic-audit-2025",
+      "reviewed_version": "Mimic through version 7 changes; exact code revision not public",
+      "findings": {
+        "critical": null,
+        "high": null,
+        "medium": null,
+        "low": null,
+        "informational": null,
+        "summary": "Seven described issues included certificate validation, detectability, denial of service, weak-TLS fallback, and an outdated component."
+      },
+      "remediation": "The executive summary says all issues were fixed in the latest code and retested.",
+      "exclusions": ["Only an executive summary is public.", "Older clients/servers remain detectable through the pre-v7 ALPN behavior."],
+      "notes": "The report explicitly evaluates Mimic's stealth properties and customized post-quantum TLS use."
+    },
+    {
+      "id": "tunnelbear-2024-cure53",
+      "protocol_ids": ["tunnelbear-ghostbear"],
+      "auditor": "Cure53",
+      "report_date": "2025-12-02",
+      "fieldwork": "2024-10 to 2024-11",
+      "scope_type": "applications_backend_and_infrastructure",
+      "public_report": true,
+      "source_id": "tunnelbear-audit-2024",
+      "reviewed_version": "TunnelBear applications and services",
+      "findings": {
+        "critical": null,
+        "high": null,
+        "medium": null,
+        "low": 3,
+        "informational": 10,
+        "summary": "The public summary reports ten vulnerabilities of medium severity or higher, three low findings, and ten hardening improvements."
+      },
+      "remediation": "TunnelBear states findings were inspected and addressed through the audit process.",
+      "exclusions": ["GhostBear is not identified as a dedicated protocol or design-review scope in the public summary."],
+      "notes": "Related product evidence only; not counted as a dedicated GhostBear audit."
+    }
+  ]
+}

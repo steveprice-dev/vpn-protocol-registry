@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "amnezia-amneziawg",
+  "name": "AmneziaWG",
+  "provider_id": "amnezia",
+  "deployments": ["Amnezia VPN", "Amnezia Premium", "Amnezia Free", "Self-hosted Amnezia"],
+  "scope": "core",
+  "kind": "branded_protocol_variant",
+  "introduced": {"value": null, "precision": "unknown", "notes": "A defensible first-production date was not established from the baseline sources."},
+  "status": "active",
+  "purposes": ["restricted_networks", "censorship_circumvention", "general_performance"],
+  "technical": {
+    "base_protocols": ["WireGuard"],
+    "transports": ["UDP"],
+    "obfuscation": "primary_purpose",
+    "cryptography_summary": "Retains WireGuard's cryptographic construction while changing recognizable packet characteristics and adding configurable junk and header transformations.",
+    "post_quantum": {"status": "none_documented", "mechanism": null, "claim_status": "documented_fact"},
+    "design_notes": ["AmneziaWG 2.0 expands the anti-detection transformations.", "It is a protocol-compatible family of WireGuard-derived client and kernel implementations rather than a new cryptographic handshake."]
+  },
+  "availability": {"platforms": ["windows", "macos", "linux", "android", "ios", "router", "server"], "rollout": "general", "external_use": "self_hostable", "notes": ["Amnezia publishes clients, server tooling, and multiple platform implementations."]},
+  "transparency": {"source_status": "full", "specification_status": "partial_description", "repositories": [{"url": "https://github.com/amnezia-vpn/amneziawg-go", "license": "MIT", "scope": "Go userspace implementation"}, {"url": "https://github.com/amnezia-vpn/amneziawg-linux-kernel-module", "license": "GPL-2.0", "scope": "Linux kernel module"}], "notes": ["Behavior is documented through code and project documentation rather than a single formal protocol specification."]},
+  "verification": {"audit_status": "published_related", "audit_ids": ["amnezia-apps-2024-7asecurity"], "notes": ["The public mobile-app assessment included AmneziaWG Android code but was not a dedicated protocol-design or cryptography audit."]},
+  "maintenance": {"status": "active", "latest_material_update": "2026-03-30", "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "AmneziaWG 2.0 announcement, documentation, repositories, and related audit were checked."},
+  "summary": "An open, self-hostable WireGuard variant that changes observable packet patterns to make simple protocol detection and blocking harder.",
+  "caveats": ["Resistance to detection depends on configuration and censor capability.", "The related application audit cannot be treated as validation of the protocol design."],
+  "evidence": {"/name": ["amnezia-docs"], "/introduced": ["amnezia-docs"], "/technical": ["amnezia-docs", "amnezia-github", "wireguard-protocol"], "/availability": ["amnezia-docs", "amnezia-github"], "/transparency": ["amnezia-github"], "/verification": ["amnezia-audit-2024"], "/maintenance": ["amnezia-2-launch", "amnezia-github"]}
+}

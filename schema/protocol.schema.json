@@ -1,0 +1,448 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "protocol.schema.json",
+  "title": "VPN provider-developed technology record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "id",
+    "name",
+    "provider_id",
+    "deployments",
+    "scope",
+    "kind",
+    "introduced",
+    "status",
+    "purposes",
+    "technical",
+    "availability",
+    "transparency",
+    "verification",
+    "maintenance",
+    "summary",
+    "caveats",
+    "evidence"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "deployments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "scope": {
+      "enum": [
+        "core",
+        "adjacent"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "tunnel_protocol",
+        "branded_protocol_variant",
+        "branded_protocol_stack",
+        "obfuscation_transport",
+        "protocol_implementation",
+        "traffic_analysis_defense",
+        "transport_accelerator",
+        "cryptographic_extension"
+      ]
+    },
+    "introduced": {
+      "$ref": "#/$defs/introduced"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "beta",
+        "limited",
+        "deprecated",
+        "retired",
+        "unclear"
+      ]
+    },
+    "purposes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "general_performance",
+          "mobile_efficiency",
+          "restricted_networks",
+          "censorship_circumvention",
+          "post_quantum",
+          "traffic_analysis_resistance",
+          "privacy_address_management",
+          "implementation_safety",
+          "long_distance_performance",
+          "transport_reliability"
+        ]
+      }
+    },
+    "technical": {
+      "$ref": "#/$defs/technical"
+    },
+    "availability": {
+      "$ref": "#/$defs/availability"
+    },
+    "transparency": {
+      "$ref": "#/$defs/transparency"
+    },
+    "verification": {
+      "$ref": "#/$defs/verification"
+    },
+    "maintenance": {
+      "$ref": "#/$defs/maintenance"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20
+    },
+    "caveats": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "minProperties": 6,
+      "propertyNames": {
+        "pattern": "^/"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "introduced": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "precision",
+        "notes"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "precision": {
+          "enum": [
+            "day",
+            "month",
+            "year",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "technical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_protocols",
+        "transports",
+        "obfuscation",
+        "cryptography_summary",
+        "post_quantum",
+        "design_notes"
+      ],
+      "properties": {
+        "base_protocols": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "transports": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "obfuscation": {
+          "enum": [
+            "built_in",
+            "optional",
+            "primary_purpose",
+            "none_documented",
+            "unknown"
+          ]
+        },
+        "cryptography_summary": {
+          "type": "string"
+        },
+        "post_quantum": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "mechanism",
+            "claim_status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "production",
+                "optional",
+                "claimed",
+                "none_documented",
+                "not_applicable",
+                "unknown"
+              ]
+            },
+            "mechanism": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "claim_status": {
+              "enum": [
+                "documented_fact",
+                "vendor_claim",
+                "independently_verified",
+                "not_applicable",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "design_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platforms",
+        "rollout",
+        "external_use",
+        "notes"
+      ],
+      "properties": {
+        "platforms": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "windows",
+              "macos",
+              "linux",
+              "android",
+              "ios",
+              "router",
+              "browser",
+              "server",
+              "other",
+              "unknown"
+            ]
+          }
+        },
+        "rollout": {
+          "enum": [
+            "general",
+            "limited",
+            "beta",
+            "deprecated",
+            "retired",
+            "unknown"
+          ]
+        },
+        "external_use": {
+          "enum": [
+            "provider_exclusive",
+            "third_party_adoption",
+            "self_hostable",
+            "open_implementation",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "transparency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_status",
+        "specification_status",
+        "repositories",
+        "notes"
+      ],
+      "properties": {
+        "source_status": {
+          "enum": [
+            "full",
+            "partial",
+            "base_only",
+            "closed",
+            "unknown"
+          ]
+        },
+        "specification_status": {
+          "enum": [
+            "public",
+            "technical_overview",
+            "partial_description",
+            "none_found",
+            "unknown"
+          ]
+        },
+        "repositories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "license",
+              "scope"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "license": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audit_status",
+        "audit_ids",
+        "notes"
+      ],
+      "properties": {
+        "audit_status": {
+          "enum": [
+            "published_dedicated",
+            "published_related",
+            "private_or_summary_only",
+            "no_public_protocol_audit_found",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "audit_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "maintenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "latest_material_update",
+        "last_verified",
+        "next_review_due",
+        "basis"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "active",
+            "beta",
+            "quietly_maintained",
+            "unclear",
+            "deprecated",
+            "retired"
+          ]
+        },
+        "latest_material_update": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "last_verified": {
+          "type": "string",
+          "format": "date"
+        },
+        "next_review_due": {
+          "type": "string",
+          "format": "date"
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    }
+  }
+}

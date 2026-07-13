@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supporting-data.schema.json",
+  "title": "Supporting registry conventions",
+  "description": "Human-readable schema summary for providers.json, sources.json, audits.json, and research-status.json. Cross-file constraints are enforced by scripts/validate.py.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "dateOrNull": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "publisher",
+        "url",
+        "type",
+        "primary",
+        "publication_date",
+        "accessed_on",
+        "notes"
+      ]
+    },
+    "provider": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "organization",
+        "brands",
+        "website",
+        "source_ids"
+      ]
+    },
+    "audit": {
+      "type": "object",
+      "required": [
+        "id",
+        "protocol_ids",
+        "auditor",
+        "report_date",
+        "fieldwork",
+        "scope_type",
+        "public_report",
+        "source_id",
+        "reviewed_version",
+        "findings",
+        "remediation",
+        "exclusions",
+        "notes"
+      ]
+    },
+    "researchDisposition": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "disposition",
+        "record_id",
+        "reason",
+        "last_reviewed",
+        "source_ids"
+      ]
+    }
+  }
+}

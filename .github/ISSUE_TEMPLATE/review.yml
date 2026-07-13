@@ -1,0 +1,33 @@
+name: Perform a scheduled review
+description: Record a periodic re-verification of one registry entry.
+title: "Review: "
+labels: ["scheduled-review"]
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Record ID
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Required checks
+      options:
+        - label: Current official support and platform documentation checked
+          required: true
+        - label: Official source repositories and recent releases checked where applicable
+          required: true
+        - label: Public audit and security-report searches refreshed
+          required: true
+        - label: Status, transparency, caveats, and review dates reconsidered
+          required: true
+        - label: Generated outputs rebuilt and the full check suite passed
+          required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: Findings and changes
+      description: State what changed, or explain why a no-change review remains justified. Cite source IDs and URLs.
+    validations:
+      required: true

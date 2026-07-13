@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "astrill-openweb",
+  "name": "OpenWeb",
+  "provider_id": "astrill",
+  "deployments": ["Astrill VPN"],
+  "scope": "core",
+  "kind": "tunnel_protocol",
+  "introduced": {"value": "2009", "precision": "year", "notes": "Year stated in Astrill's protocol documentation."},
+  "status": "active",
+  "purposes": ["restricted_networks", "long_distance_performance", "general_performance"],
+  "technical": {
+    "base_protocols": ["Proprietary web-oriented tunnel"],
+    "transports": ["TCP"],
+    "obfuscation": "built_in",
+    "cryptography_summary": "Astrill documents AES-256 protection; sufficient public material to independently reconstruct or evaluate the full protocol was not found.",
+    "post_quantum": {"status": "none_documented", "mechanism": null, "claim_status": "vendor_claim"},
+    "design_notes": ["Astrill positions OpenWeb for fast browsing and streaming, especially on long-distance links.", "The protocol's name does not indicate that it is open source."]
+  },
+  "availability": {"platforms": ["windows", "macos", "linux", "android", "ios", "router"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["Availability is documented as part of Astrill's client and router ecosystem."]},
+  "transparency": {"source_status": "closed", "specification_status": "partial_description", "repositories": [], "notes": ["No public source or implementable specification was located."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["No dedicated public OpenWeb assessment was located by the verification date."]},
+  "maintenance": {"status": "quietly_maintained", "latest_material_update": null, "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "The current Astrill protocol documentation still presents OpenWeb as available."},
+  "summary": "Astrill's closed web-oriented TCP tunnel, marketed for browsing and long-distance performance and documented as dating to 2009.",
+  "caveats": ["Performance and censorship-resistance statements are provider claims.", "The public description is too limited for independent protocol-level analysis."],
+  "evidence": {"/name": ["astrill-protocols"], "/introduced": ["astrill-protocols"], "/technical": ["astrill-protocols"], "/availability": ["astrill-protocols"], "/transparency": ["astrill-protocols"], "/verification": ["astrill-protocols"], "/maintenance": ["astrill-protocols"]}
+}

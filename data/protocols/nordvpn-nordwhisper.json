@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "nordvpn-nordwhisper",
+  "name": "NordWhisper",
+  "provider_id": "nordvpn",
+  "deployments": ["NordVPN"],
+  "scope": "core",
+  "kind": "tunnel_protocol",
+  "introduced": {"value": "2025-01-29", "precision": "day", "notes": "NordVPN's public launch-announcement date."},
+  "status": "active",
+  "purposes": ["restricted_networks", "censorship_circumvention"],
+  "technical": {
+    "base_protocols": ["Proprietary web-tunnel design"],
+    "transports": ["Web-like transport"],
+    "obfuscation": "built_in",
+    "cryptography_summary": "NordVPN describes a secure web-tunnel approach intended to resemble ordinary internet traffic; a reconstructable cryptographic specification is not public.",
+    "post_quantum": {"status": "none_documented", "mechanism": null, "claim_status": "vendor_claim"},
+    "design_notes": ["Created for environments that restrict conventional VPN protocols.", "The launch was staged and initially covered Windows, Android, and Linux."]
+  },
+  "availability": {"platforms": ["windows", "linux", "android"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["The baseline preserves platforms explicitly named at launch; later expansion should be added only with first-party platform evidence."]},
+  "transparency": {"source_status": "closed", "specification_status": "technical_overview", "repositories": [], "notes": ["No public source or implementable protocol specification was located."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["No dedicated public NordWhisper protocol assessment was located."]},
+  "maintenance": {"status": "active", "latest_material_update": "2025-01-29", "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Launch announcement and current NordVPN protocol overview were checked."},
+  "summary": "NordVPN's closed web-like tunnel for restrictive networks, introduced in 2025 as an alternative when standard VPN transports are blocked.",
+  "caveats": ["The public technical detail is insufficient for independent implementation or cryptographic review.", "The encoded platform list is conservative and reflects explicitly sourced launch coverage."],
+  "evidence": {"/name": ["nordwhisper-launch-2025"], "/introduced": ["nordwhisper-launch-2025"], "/technical": ["nordwhisper-launch-2025", "nord-protocols-2026"], "/availability": ["nordwhisper-launch-2025"], "/transparency": ["nord-protocols-2026"], "/verification": ["nord-protocols-2026"], "/maintenance": ["nord-protocols-2026"]}
+}

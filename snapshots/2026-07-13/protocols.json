@@ -1,0 +1,2660 @@
+[
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "adguard-trusttunnel",
+    "name": "TrustTunnel",
+    "provider_id": "adguard",
+    "deployments": [
+      "AdGuard VPN",
+      "TrustTunnel reference implementation"
+    ],
+    "scope": "core",
+    "kind": "tunnel_protocol",
+    "introduced": {
+      "value": "2026-01-22",
+      "precision": "day",
+      "notes": "Public name and open-source release; the design was used earlier by AdGuard VPN."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "mobile_efficiency",
+      "transport_reliability"
+    ],
+    "technical": {
+      "base_protocols": [
+        "HTTP tunnel"
+      ],
+      "transports": [
+        "HTTP/2 over TLS",
+        "HTTP/3 over QUIC"
+      ],
+      "obfuscation": "built_in",
+      "cryptography_summary": "Uses the security properties of the selected TLS or QUIC transport; the public specification defines the tunnel framing and session behavior.",
+      "post_quantum": {
+        "status": "none_documented",
+        "mechanism": null,
+        "claim_status": "documented_fact"
+      },
+      "design_notes": [
+        "Designed to resemble ordinary web traffic.",
+        "The public project includes a specification plus client and server reference implementations."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "server"
+      ],
+      "rollout": "general",
+      "external_use": "self_hostable",
+      "notes": [
+        "The reference implementation can be deployed independently of the commercial service."
+      ]
+    },
+    "transparency": {
+      "source_status": "full",
+      "specification_status": "public",
+      "repositories": [
+        {
+          "url": "https://github.com/TrustTunnel/TrustTunnel",
+          "license": "Apache-2.0",
+          "scope": "Specification and reference client/server implementation"
+        }
+      ],
+      "notes": [
+        "This is one of the few provider-originated designs with a public specification and reusable server."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "No dedicated public third-party protocol assessment was located by the verification date."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": "2026-01-22",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Current public repository and launch documentation were checked."
+    },
+    "summary": "An open HTTP/2- and HTTP/3-based tunneling protocol created from AdGuard VPN's in-house design and released for independent deployment.",
+    "caveats": [
+      "The public release date is not the date the underlying design first entered AdGuard VPN.",
+      "Transport resemblance is a design goal, not a guarantee of censorship resistance in every network."
+    ],
+    "evidence": {
+      "/name": [
+        "trusttunnel-launch-2026"
+      ],
+      "/introduced": [
+        "trusttunnel-launch-2026",
+        "adguard-protocol"
+      ],
+      "/technical": [
+        "trusttunnel-github"
+      ],
+      "/availability": [
+        "trusttunnel-github",
+        "trusttunnel-launch-2026"
+      ],
+      "/transparency": [
+        "trusttunnel-github"
+      ],
+      "/verification": [
+        "trusttunnel-github"
+      ],
+      "/maintenance": [
+        "trusttunnel-github"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "amnezia-amneziawg",
+    "name": "AmneziaWG",
+    "provider_id": "amnezia",
+    "deployments": [
+      "Amnezia VPN",
+      "Amnezia Premium",
+      "Amnezia Free",
+      "Self-hosted Amnezia"
+    ],
+    "scope": "core",
+    "kind": "branded_protocol_variant",
+    "introduced": {
+      "value": null,
+      "precision": "unknown",
+      "notes": "A defensible first-production date was not established from the baseline sources."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "censorship_circumvention",
+      "general_performance"
+    ],
+    "technical": {
+      "base_protocols": [
+        "WireGuard"
+      ],
+      "transports": [
+        "UDP"
+      ],
+      "obfuscation": "primary_purpose",
+      "cryptography_summary": "Retains WireGuard's cryptographic construction while changing recognizable packet characteristics and adding configurable junk and header transformations.",
+      "post_quantum": {
+        "status": "none_documented",
+        "mechanism": null,
+        "claim_status": "documented_fact"
+      },
+      "design_notes": [
+        "AmneziaWG 2.0 expands the anti-detection transformations.",
+        "It is a protocol-compatible family of WireGuard-derived client and kernel implementations rather than a new cryptographic handshake."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "router",
+        "server"
+      ],
+      "rollout": "general",
+      "external_use": "self_hostable",
+      "notes": [
+        "Amnezia publishes clients, server tooling, and multiple platform implementations."
+      ]
+    },
+    "transparency": {
+      "source_status": "full",
+      "specification_status": "partial_description",
+      "repositories": [
+        {
+          "url": "https://github.com/amnezia-vpn/amneziawg-go",
+          "license": "MIT",
+          "scope": "Go userspace implementation"
+        },
+        {
+          "url": "https://github.com/amnezia-vpn/amneziawg-linux-kernel-module",
+          "license": "GPL-2.0",
+          "scope": "Linux kernel module"
+        }
+      ],
+      "notes": [
+        "Behavior is documented through code and project documentation rather than a single formal protocol specification."
+      ]
+    },
+    "verification": {
+      "audit_status": "published_related",
+      "audit_ids": [
+        "amnezia-apps-2024-7asecurity"
+      ],
+      "notes": [
+        "The public mobile-app assessment included AmneziaWG Android code but was not a dedicated protocol-design or cryptography audit."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": "2026-03-30",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "AmneziaWG 2.0 announcement, documentation, repositories, and related audit were checked."
+    },
+    "summary": "An open, self-hostable WireGuard variant that changes observable packet patterns to make simple protocol detection and blocking harder.",
+    "caveats": [
+      "Resistance to detection depends on configuration and censor capability.",
+      "The related application audit cannot be treated as validation of the protocol design."
+    ],
+    "evidence": {
+      "/name": [
+        "amnezia-docs"
+      ],
+      "/introduced": [
+        "amnezia-docs"
+      ],
+      "/technical": [
+        "amnezia-docs",
+        "amnezia-github",
+        "wireguard-protocol"
+      ],
+      "/availability": [
+        "amnezia-docs",
+        "amnezia-github"
+      ],
+      "/transparency": [
+        "amnezia-github"
+      ],
+      "/verification": [
+        "amnezia-audit-2024"
+      ],
+      "/maintenance": [
+        "amnezia-2-launch",
+        "amnezia-github"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "astrill-openweb",
+    "name": "OpenWeb",
+    "provider_id": "astrill",
+    "deployments": [
+      "Astrill VPN"
+    ],
+    "scope": "core",
+    "kind": "tunnel_protocol",
+    "introduced": {
+      "value": "2009",
+      "precision": "year",
+      "notes": "Year stated in Astrill's protocol documentation."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "long_distance_performance",
+      "general_performance"
+    ],
+    "technical": {
+      "base_protocols": [
+        "Proprietary web-oriented tunnel"
+      ],
+      "transports": [
+        "TCP"
+      ],
+      "obfuscation": "built_in",
+      "cryptography_summary": "Astrill documents AES-256 protection; sufficient public material to independently reconstruct or evaluate the full protocol was not found.",
+      "post_quantum": {
+        "status": "none_documented",
+        "mechanism": null,
+        "claim_status": "vendor_claim"
+      },
+      "design_notes": [
+        "Astrill positions OpenWeb for fast browsing and streaming, especially on long-distance links.",
+        "The protocol's name does not indicate that it is open source."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "router"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "Availability is documented as part of Astrill's client and router ecosystem."
+      ]
+    },
+    "transparency": {
+      "source_status": "closed",
+      "specification_status": "partial_description",
+      "repositories": [],
+      "notes": [
+        "No public source or implementable specification was located."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "No dedicated public OpenWeb assessment was located by the verification date."
+      ]
+    },
+    "maintenance": {
+      "status": "quietly_maintained",
+      "latest_material_update": null,
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "The current Astrill protocol documentation still presents OpenWeb as available."
+    },
+    "summary": "Astrill's closed web-oriented TCP tunnel, marketed for browsing and long-distance performance and documented as dating to 2009.",
+    "caveats": [
+      "Performance and censorship-resistance statements are provider claims.",
+      "The public description is too limited for independent protocol-level analysis."
+    ],
+    "evidence": {
+      "/name": [
+        "astrill-protocols"
+      ],
+      "/introduced": [
+        "astrill-protocols"
+      ],
+      "/technical": [
+        "astrill-protocols"
+      ],
+      "/availability": [
+        "astrill-protocols"
+      ],
+      "/transparency": [
+        "astrill-protocols"
+      ],
+      "/verification": [
+        "astrill-protocols"
+      ],
+      "/maintenance": [
+        "astrill-protocols"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "astrill-stealthvpn",
+    "name": "StealthVPN",
+    "provider_id": "astrill",
+    "deployments": [
+      "Astrill VPN"
+    ],
+    "scope": "core",
+    "kind": "branded_protocol_variant",
+    "introduced": {
+      "value": null,
+      "precision": "unknown",
+      "notes": "No defensible introduction date was established from the baseline source."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "censorship_circumvention"
+    ],
+    "technical": {
+      "base_protocols": [
+        "OpenVPN-derived design"
+      ],
+      "transports": [
+        "TCP",
+        "UDP"
+      ],
+      "obfuscation": "primary_purpose",
+      "cryptography_summary": "Astrill describes a proprietary OpenVPN-inspired protocol with an additional obfuscation layer; implementation details are not public.",
+      "post_quantum": {
+        "status": "none_documented",
+        "mechanism": null,
+        "claim_status": "vendor_claim"
+      },
+      "design_notes": [
+        "Designed for networks that identify or block conventional VPN traffic.",
+        "OpenVPN inspiration does not mean that Astrill's modifications are publicly reviewable."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "router"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "Astrill documents it across its app and router ecosystem."
+      ]
+    },
+    "transparency": {
+      "source_status": "closed",
+      "specification_status": "partial_description",
+      "repositories": [],
+      "notes": [
+        "Only a provider technical overview was located."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "No dedicated public StealthVPN protocol assessment was located."
+      ]
+    },
+    "maintenance": {
+      "status": "quietly_maintained",
+      "latest_material_update": null,
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Current Astrill documentation still presents StealthVPN as an available protocol."
+    },
+    "summary": "Astrill's closed OpenVPN-inspired variant with proprietary traffic obfuscation for restrictive or protocol-blocking networks.",
+    "caveats": [
+      "The precise relationship to OpenVPN cannot be independently confirmed from public code.",
+      "Anti-detection effectiveness is not established by a public dedicated audit."
+    ],
+    "evidence": {
+      "/name": [
+        "astrill-protocols"
+      ],
+      "/introduced": [
+        "astrill-protocols"
+      ],
+      "/technical": [
+        "astrill-protocols"
+      ],
+      "/availability": [
+        "astrill-protocols"
+      ],
+      "/transparency": [
+        "astrill-protocols"
+      ],
+      "/verification": [
+        "astrill-protocols"
+      ],
+      "/maintenance": [
+        "astrill-protocols"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "expressvpn-lightway",
+    "name": "Lightway",
+    "provider_id": "expressvpn",
+    "deployments": [
+      "ExpressVPN",
+      "Open-source Lightway implementations"
+    ],
+    "scope": "core",
+    "kind": "tunnel_protocol",
+    "introduced": {
+      "value": "2020-05-04",
+      "precision": "day",
+      "notes": "Public unveiling date recorded in ExpressVPN's Lightway history."
+    },
+    "status": "active",
+    "purposes": [
+      "general_performance",
+      "mobile_efficiency",
+      "transport_reliability",
+      "post_quantum"
+    ],
+    "technical": {
+      "base_protocols": [
+        "Lightway protocol",
+        "wolfSSL"
+      ],
+      "transports": [
+        "UDP",
+        "TCP"
+      ],
+      "obfuscation": "optional",
+      "cryptography_summary": "The current Rust implementation uses TLS 1.3 concepts and wolfSSL; ExpressVPN documents hybrid post-quantum key establishment in production.",
+      "post_quantum": {
+        "status": "production",
+        "mechanism": "Hybrid ML-KEM and classical key establishment",
+        "claim_status": "documented_fact"
+      },
+      "design_notes": [
+        "The maintained implementation was rewritten in Rust.",
+        "Connection migration is intended to reduce disruption when devices change networks."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "router"
+      ],
+      "rollout": "general",
+      "external_use": "open_implementation",
+      "notes": [
+        "The core implementation is public, while ExpressVPN's production service remains provider-operated."
+      ]
+    },
+    "transparency": {
+      "source_status": "full",
+      "specification_status": "public",
+      "repositories": [
+        {
+          "url": "https://github.com/expressvpn/lightway",
+          "license": "AGPL-3.0",
+          "scope": "Current Rust client, server, protocol, and bindings"
+        },
+        {
+          "url": "https://github.com/expressvpn/lightway-core",
+          "license": "GPL-2.0",
+          "scope": "Earlier C core implementation"
+        }
+      ],
+      "notes": [
+        "Source, protocol materials, and multiple complete assessment reports are public."
+      ]
+    },
+    "verification": {
+      "audit_status": "published_dedicated",
+      "audit_ids": [
+        "lightway-2021-cure53",
+        "lightway-2022-cure53",
+        "lightway-rust-2024-cure53",
+        "lightway-rust-2024-praetorian"
+      ],
+      "notes": [
+        "Four dedicated public assessments are indexed; findings are preserved at their original severities before remediation."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": "2025-02-17",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Current Rust repository, post-quantum announcement, protocol page, and public audit reports were checked."
+    },
+    "summary": "ExpressVPN's open VPN tunnel protocol, now implemented in Rust, with public client/server code, hybrid post-quantum deployment, and repeated dedicated audits.",
+    "caveats": [
+      "Audit results apply to identified versions and scopes, not automatically to every later release.",
+      "Open core code does not make the commercial service's entire infrastructure open source."
+    ],
+    "evidence": {
+      "/name": [
+        "express-lightway-page"
+      ],
+      "/introduced": [
+        "express-lightway-page"
+      ],
+      "/technical": [
+        "express-lightway-github",
+        "express-lightway-pq-2025"
+      ],
+      "/availability": [
+        "express-lightway-page",
+        "express-lightway-github"
+      ],
+      "/transparency": [
+        "express-lightway-github"
+      ],
+      "/verification": [
+        "cure53-lightway-2021",
+        "cure53-lightway-2022",
+        "cure53-lightway-2024",
+        "praetorian-lightway-2024",
+        "express-lightway-rust-audits-2025"
+      ],
+      "/maintenance": [
+        "express-lightway-github",
+        "express-lightway-pq-2025"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "gendigital-mimic",
+    "name": "Mimic",
+    "provider_id": "gendigital",
+    "deployments": [
+      "Norton VPN",
+      "Avast SecureLine VPN",
+      "AVG Secure VPN"
+    ],
+    "scope": "core",
+    "kind": "tunnel_protocol",
+    "introduced": {
+      "value": null,
+      "precision": "unknown",
+      "notes": "A reliable first-production date across the three Gen Digital brands was not established."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "censorship_circumvention",
+      "post_quantum"
+    ],
+    "technical": {
+      "base_protocols": [
+        "Proprietary TLS 1.3-based tunnel"
+      ],
+      "transports": [
+        "TLS over TCP"
+      ],
+      "obfuscation": "built_in",
+      "cryptography_summary": "Uses a customized TLS 1.3 stack; the public security summary confirms patched post-quantum cipher-suite support but does not publish a complete protocol specification.",
+      "post_quantum": {
+        "status": "production",
+        "mechanism": "Customized post-quantum-capable TLS 1.3 cipher suites; exact current composition is not fully public",
+        "claim_status": "independently_verified"
+      },
+      "design_notes": [
+        "Mimics ordinary HTTPS behavior and varies observable behavior by session.",
+        "The 2025 assessment found older ALPN behavior detectable; version 7 corrected the in-scope implementation while older deployed versions remained susceptible at the report date."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "The shared protocol is exposed under separate consumer brands."
+      ]
+    },
+    "transparency": {
+      "source_status": "closed",
+      "specification_status": "technical_overview",
+      "repositories": [],
+      "notes": [
+        "A security executive summary is public, but source and a reconstructable protocol specification are not."
+      ]
+    },
+    "verification": {
+      "audit_status": "published_dedicated",
+      "audit_ids": [
+        "mimic-2025-versprite"
+      ],
+      "notes": [
+        "The public executive summary describes seven issues and their remediation but is not the complete technical report."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": "2025-11-24",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Current brand support pages and the VerSprite public executive summary were checked."
+    },
+    "summary": "A closed Gen Digital TLS-based tunnel shared by Norton, Avast, and AVG VPN products, designed to resemble web traffic and assessed publicly in 2025.",
+    "caveats": [
+      "The exact post-quantum construction and full design remain non-public.",
+      "Remediation statements for the assessed version do not establish that every legacy client or server was upgraded."
+    ],
+    "evidence": {
+      "/name": [
+        "norton-protocols",
+        "avast-mimic",
+        "avg-mimic"
+      ],
+      "/introduced": [
+        "norton-protocols"
+      ],
+      "/technical": [
+        "norton-protocols",
+        "norton-mimic-audit-2025"
+      ],
+      "/availability": [
+        "norton-protocols",
+        "avast-mimic",
+        "avg-mimic"
+      ],
+      "/transparency": [
+        "norton-mimic-audit-2025"
+      ],
+      "/verification": [
+        "norton-mimic-audit-2025"
+      ],
+      "/maintenance": [
+        "norton-protocols",
+        "norton-mimic-audit-2025"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "hideme-bolt",
+    "name": "Bolt",
+    "provider_id": "hideme",
+    "deployments": [
+      "hide.me VPN for Windows"
+    ],
+    "scope": "adjacent",
+    "kind": "transport_accelerator",
+    "introduced": {
+      "value": null,
+      "precision": "unknown",
+      "notes": "No defensible introduction date was established from the current product page."
+    },
+    "status": "active",
+    "purposes": [
+      "general_performance",
+      "transport_reliability"
+    ],
+    "technical": {
+      "base_protocols": [
+        "TCP acceleration layer"
+      ],
+      "transports": [
+        "TLS 1.3 over TCP"
+      ],
+      "obfuscation": "none_documented",
+      "cryptography_summary": "The vendor describes a TLS 1.3 encrypted TCP transport optimization; Bolt does not replace the selected VPN tunnel protocol.",
+      "post_quantum": {
+        "status": "not_applicable",
+        "mechanism": null,
+        "claim_status": "not_applicable"
+      },
+      "design_notes": [
+        "Categorized as adjacent because it accelerates TCP transport alongside existing VPN protocols.",
+        "The provider positions it as mitigation for TCP-over-TCP performance problems."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows"
+      ],
+      "rollout": "limited",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "The official page identifies Windows support."
+      ]
+    },
+    "transparency": {
+      "source_status": "closed",
+      "specification_status": "partial_description",
+      "repositories": [],
+      "notes": [
+        "No source or implementable specification was located."
+      ]
+    },
+    "verification": {
+      "audit_status": "not_applicable",
+      "audit_ids": [],
+      "notes": [
+        "Bolt is retained for taxonomy completeness but excluded from core protocol-audit statistics."
+      ]
+    },
+    "maintenance": {
+      "status": "quietly_maintained",
+      "latest_material_update": null,
+      "last_verified": "2026-07-13",
+      "next_review_due": "2027-01-09",
+      "basis": "Current product documentation still presents Bolt as a Windows feature."
+    },
+    "summary": "A Windows-only TLS 1.3 TCP acceleration feature used with hide.me's VPN protocols, tracked as adjacent technology rather than a standalone VPN protocol.",
+    "caveats": [
+      "Vendor performance figures are not treated as independent benchmarks.",
+      "Including Bolt in a protocol count would inflate the result, so core statistics exclude it."
+    ],
+    "evidence": {
+      "/name": [
+        "hideme-bolt"
+      ],
+      "/introduced": [
+        "hideme-bolt"
+      ],
+      "/technical": [
+        "hideme-bolt"
+      ],
+      "/availability": [
+        "hideme-bolt"
+      ],
+      "/transparency": [
+        "hideme-bolt"
+      ],
+      "/verification": [
+        "hideme-bolt"
+      ],
+      "/maintenance": [
+        "hideme-bolt"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "hotspotshield-hydra",
+    "name": "Hydra",
+    "provider_id": "hotspotshield",
+    "deployments": [
+      "Hotspot Shield"
+    ],
+    "scope": "core",
+    "kind": "tunnel_protocol",
+    "introduced": {
+      "value": null,
+      "precision": "unknown",
+      "notes": "The checked official sources did not establish a reliable first-release date."
+    },
+    "status": "active",
+    "purposes": [
+      "general_performance",
+      "long_distance_performance",
+      "transport_reliability"
+    ],
+    "technical": {
+      "base_protocols": [
+        "Proprietary tunnel"
+      ],
+      "transports": [
+        "TCP",
+        "UDP"
+      ],
+      "obfuscation": "unknown",
+      "cryptography_summary": "The provider describes a proprietary secure tunnel, but the public material checked is insufficient to independently reconstruct its handshake and cryptographic composition.",
+      "post_quantum": {
+        "status": "none_documented",
+        "mechanism": null,
+        "claim_status": "vendor_claim"
+      },
+      "design_notes": [
+        "Hotspot Shield emphasizes connection speed and long-distance performance.",
+        "Marketing references to patented or proprietary technology are not treated as independent technical validation."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "Current Hotspot Shield documentation presents Hydra as an in-product option."
+      ]
+    },
+    "transparency": {
+      "source_status": "closed",
+      "specification_status": "partial_description",
+      "repositories": [],
+      "notes": [
+        "No public source or implementable protocol specification was located."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "Hotspot Shield describes broader audit practices, but no dedicated public Hydra protocol report was located."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": null,
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Current Hydra product documentation and the provider's audit-policy page were checked."
+    },
+    "summary": "Hotspot Shield's closed proprietary tunnel, primarily marketed for connection speed, reliability, and long-distance performance.",
+    "caveats": [
+      "The detailed protocol design and current cryptographic construction are not publicly reviewable.",
+      "Broader company or service audits are not counted as a dedicated Hydra audit."
+    ],
+    "evidence": {
+      "/name": [
+        "hotspot-hydra"
+      ],
+      "/introduced": [
+        "hotspot-hydra"
+      ],
+      "/technical": [
+        "hotspot-hydra"
+      ],
+      "/availability": [
+        "hotspot-hydra"
+      ],
+      "/transparency": [
+        "hotspot-hydra"
+      ],
+      "/verification": [
+        "hotspot-hydra-audit-policy"
+      ],
+      "/maintenance": [
+        "hotspot-hydra"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "keepsolid-wise",
+    "name": "KeepSolid Wise",
+    "provider_id": "keepsolid",
+    "deployments": [
+      "VPN Unlimited"
+    ],
+    "scope": "core",
+    "kind": "branded_protocol_variant",
+    "introduced": {
+      "value": null,
+      "precision": "unknown",
+      "notes": "No reliable introduction date was established from the current official page."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "censorship_circumvention"
+    ],
+    "technical": {
+      "base_protocols": [
+        "OpenVPN"
+      ],
+      "transports": [
+        "TCP 443",
+        "UDP"
+      ],
+      "obfuscation": "primary_purpose",
+      "cryptography_summary": "Uses OpenVPN as its base and adds provider-specific traffic masking; the modifications are not publicly specified in enough detail for independent implementation.",
+      "post_quantum": {
+        "status": "none_documented",
+        "mechanism": null,
+        "claim_status": "vendor_claim"
+      },
+      "design_notes": [
+        "The provider positions Wise for networks that block or throttle ordinary VPN traffic.",
+        "TCP 443 mode is intended to blend with common HTTPS transport usage."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "unknown"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "The official protocol page confirms product availability but the baseline did not encode a platform matrix without stronger platform-specific evidence."
+      ]
+    },
+    "transparency": {
+      "source_status": "base_only",
+      "specification_status": "partial_description",
+      "repositories": [],
+      "notes": [
+        "OpenVPN is public; KeepSolid's masking changes and production integration are not."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "No dedicated public KeepSolid Wise protocol assessment was located."
+      ]
+    },
+    "maintenance": {
+      "status": "quietly_maintained",
+      "latest_material_update": null,
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Current VPN Unlimited protocol documentation still presents Wise as available."
+    },
+    "summary": "VPN Unlimited's closed OpenVPN variant with provider-specific traffic masking and TCP 443 operation for restrictive networks.",
+    "caveats": [
+      "The provider-specific layer is not open merely because OpenVPN is open.",
+      "Current platform coverage needs a stronger first-party platform matrix in a later review."
+    ],
+    "evidence": {
+      "/name": [
+        "keepsolid-wise"
+      ],
+      "/introduced": [
+        "keepsolid-wise"
+      ],
+      "/technical": [
+        "keepsolid-wise"
+      ],
+      "/availability": [
+        "keepsolid-wise"
+      ],
+      "/transparency": [
+        "keepsolid-wise"
+      ],
+      "/verification": [
+        "keepsolid-wise"
+      ],
+      "/maintenance": [
+        "keepsolid-wise"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "mullvad-daita",
+    "name": "DAITA",
+    "provider_id": "mullvad",
+    "deployments": [
+      "Mullvad VPN"
+    ],
+    "scope": "adjacent",
+    "kind": "traffic_analysis_defense",
+    "introduced": {
+      "value": "2024-05-07",
+      "precision": "day",
+      "notes": "Public launch date for the feature."
+    },
+    "status": "active",
+    "purposes": [
+      "traffic_analysis_resistance"
+    ],
+    "technical": {
+      "base_protocols": [
+        "WireGuard",
+        "Maybenot"
+      ],
+      "transports": [
+        "UDP"
+      ],
+      "obfuscation": "optional",
+      "cryptography_summary": "DAITA does not replace WireGuard cryptography; it changes traffic shape with padding, cover traffic, and packet-size or timing defenses.",
+      "post_quantum": {
+        "status": "not_applicable",
+        "mechanism": null,
+        "claim_status": "not_applicable"
+      },
+      "design_notes": [
+        "Targets traffic-analysis classifiers rather than tunnel confidentiality.",
+        "Uses the open Maybenot framework and is therefore categorized separately from provider tunnel protocols."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "Availability depends on compatible Mullvad servers and clients."
+      ]
+    },
+    "transparency": {
+      "source_status": "partial",
+      "specification_status": "technical_overview",
+      "repositories": [
+        {
+          "url": "https://github.com/mullvad/mullvadvpn-app",
+          "license": "GPL-3.0",
+          "scope": "Client integration"
+        },
+        {
+          "url": "https://github.com/maybenot-io/maybenot",
+          "license": "MIT",
+          "scope": "Traffic-analysis defense framework"
+        }
+      ],
+      "notes": [
+        "Client and framework code are public; the complete production deployment is not represented by one standalone reference implementation."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "The public GotaTun assessment explicitly excluded DAITA code, so it is not reused as DAITA audit evidence."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": "2024-05-07",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Current platform documentation, launch material, public code, and GotaTun audit exclusions were checked."
+    },
+    "summary": "Mullvad's optional WireGuard traffic-analysis defense, built with Maybenot to add padding and cover traffic rather than define a new VPN tunnel.",
+    "caveats": [
+      "DAITA is excluded from core protocol counts.",
+      "Its bandwidth and latency costs depend on configuration and network conditions.",
+      "The GotaTun audit must not be described as a DAITA audit."
+    ],
+    "evidence": {
+      "/name": [
+        "mullvad-daita"
+      ],
+      "/introduced": [
+        "mullvad-daita"
+      ],
+      "/technical": [
+        "mullvad-daita",
+        "maybenot-github",
+        "wireguard-protocol"
+      ],
+      "/availability": [
+        "mullvad-platforms"
+      ],
+      "/transparency": [
+        "mullvad-app-github",
+        "maybenot-github"
+      ],
+      "/verification": [
+        "mullvad-gotatun-audit-2026"
+      ],
+      "/maintenance": [
+        "mullvad-platforms",
+        "mullvad-app-github"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "mullvad-gotatun",
+    "name": "GotaTun",
+    "provider_id": "mullvad",
+    "deployments": [
+      "Mullvad VPN",
+      "Open-source GotaTun library"
+    ],
+    "scope": "adjacent",
+    "kind": "protocol_implementation",
+    "introduced": {
+      "value": "2025-12-19",
+      "precision": "day",
+      "notes": "Public announcement and initial beta deployment date."
+    },
+    "status": "active",
+    "purposes": [
+      "implementation_safety",
+      "general_performance",
+      "mobile_efficiency"
+    ],
+    "technical": {
+      "base_protocols": [
+        "WireGuard"
+      ],
+      "transports": [
+        "UDP"
+      ],
+      "obfuscation": "none_documented",
+      "cryptography_summary": "Implements the WireGuard protocol in Rust; it does not introduce a separate cryptographic protocol.",
+      "post_quantum": {
+        "status": "not_applicable",
+        "mechanism": null,
+        "claim_status": "not_applicable"
+      },
+      "design_notes": [
+        "Developed to replace platform-specific WireGuard implementations with a shared Rust codebase.",
+        "Tracked as adjacent so implementation diversity is not miscounted as protocol diversity."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android"
+      ],
+      "rollout": "limited",
+      "external_use": "open_implementation",
+      "notes": [
+        "Platform rollout has been staged and should be rechecked against release notes each cycle."
+      ]
+    },
+    "transparency": {
+      "source_status": "full",
+      "specification_status": "public",
+      "repositories": [
+        {
+          "url": "https://github.com/mullvad/gotatun",
+          "license": "MPL-2.0",
+          "scope": "Rust WireGuard implementation"
+        }
+      ],
+      "notes": [
+        "The implementation and its audit report are public."
+      ]
+    },
+    "verification": {
+      "audit_status": "published_dedicated",
+      "audit_ids": [
+        "gotatun-2026-assured"
+      ],
+      "notes": [
+        "Assured reviewed v0.2.0; two low findings and nine notes were reported. DAITA, the CLI, and most dependencies were excluded."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": "2026-03-06",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Repository, staged rollout material, and the dedicated Assured report were checked."
+    },
+    "summary": "Mullvad's open Rust implementation of WireGuard, independently reviewed in 2026 and tracked as an implementation rather than a new protocol.",
+    "caveats": [
+      "The audit applies to v0.2.0 and its stated scope.",
+      "Platform coverage is changing and should be verified from current release notes.",
+      "GotaTun must not be added to core tunnel-protocol counts."
+    ],
+    "evidence": {
+      "/name": [
+        "mullvad-gotatun-launch"
+      ],
+      "/introduced": [
+        "mullvad-gotatun-launch"
+      ],
+      "/technical": [
+        "mullvad-gotatun-github",
+        "wireguard-protocol"
+      ],
+      "/availability": [
+        "mullvad-gotatun-launch",
+        "mullvad-platforms"
+      ],
+      "/transparency": [
+        "mullvad-gotatun-github"
+      ],
+      "/verification": [
+        "mullvad-gotatun-audit-2026"
+      ],
+      "/maintenance": [
+        "mullvad-gotatun-github",
+        "mullvad-gotatun-audit-2026"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "mullvad-lwo",
+    "name": "LWO",
+    "provider_id": "mullvad",
+    "deployments": [
+      "Mullvad VPN"
+    ],
+    "scope": "core",
+    "kind": "obfuscation_transport",
+    "introduced": {
+      "value": "2025-11-12",
+      "precision": "day",
+      "notes": "Public release announcement date."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "censorship_circumvention",
+      "general_performance"
+    ],
+    "technical": {
+      "base_protocols": [
+        "WireGuard"
+      ],
+      "transports": [
+        "UDP"
+      ],
+      "obfuscation": "primary_purpose",
+      "cryptography_summary": "Preserves WireGuard's encrypted payload and modifies observable header and packet characteristics; it does not replace WireGuard's handshake.",
+      "post_quantum": {
+        "status": "not_applicable",
+        "mechanism": null,
+        "claim_status": "not_applicable"
+      },
+      "design_notes": [
+        "LWO is Mullvad's lightweight WireGuard obfuscation mode.",
+        "It is represented as an obfuscation transport, not as a standalone cryptographic tunnel."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "Current platform support is drawn from Mullvad's maintained feature matrix."
+      ]
+    },
+    "transparency": {
+      "source_status": "partial",
+      "specification_status": "technical_overview",
+      "repositories": [
+        {
+          "url": "https://github.com/mullvad/mullvadvpn-app",
+          "license": "GPL-3.0",
+          "scope": "Client-side integration"
+        }
+      ],
+      "notes": [
+        "Client behavior is visible in the app source, but a standalone implementable protocol specification and full server deployment are not published."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "No dedicated public LWO assessment was located."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": "2025-11-12",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Launch material, current platform matrix, and app repository were checked."
+    },
+    "summary": "Mullvad's lightweight WireGuard header and packet obfuscation mode for networks that recognize or interfere with ordinary WireGuard traffic.",
+    "caveats": [
+      "LWO changes traffic appearance but does not create a new cryptographic VPN protocol.",
+      "No public dedicated third-party assessment was located."
+    ],
+    "evidence": {
+      "/name": [
+        "mullvad-lwo"
+      ],
+      "/introduced": [
+        "mullvad-lwo"
+      ],
+      "/technical": [
+        "mullvad-lwo",
+        "wireguard-protocol"
+      ],
+      "/availability": [
+        "mullvad-platforms",
+        "mullvad-lwo"
+      ],
+      "/transparency": [
+        "mullvad-app-github",
+        "mullvad-lwo"
+      ],
+      "/verification": [
+        "mullvad-lwo"
+      ],
+      "/maintenance": [
+        "mullvad-platforms",
+        "mullvad-app-github"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "mullvad-quic-obfuscation",
+    "name": "QUIC obfuscation",
+    "provider_id": "mullvad",
+    "deployments": [
+      "Mullvad VPN"
+    ],
+    "scope": "core",
+    "kind": "obfuscation_transport",
+    "introduced": {
+      "value": "2025-09-09",
+      "precision": "day",
+      "notes": "Public rollout announcement date."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "censorship_circumvention",
+      "transport_reliability"
+    ],
+    "technical": {
+      "base_protocols": [
+        "WireGuard",
+        "MASQUE CONNECT-UDP (RFC 9298)"
+      ],
+      "transports": [
+        "QUIC",
+        "UDP 443"
+      ],
+      "obfuscation": "primary_purpose",
+      "cryptography_summary": "Wraps WireGuard datagrams in an HTTP/3 MASQUE-style QUIC transport; WireGuard continues to provide tunnel cryptography.",
+      "post_quantum": {
+        "status": "not_applicable",
+        "mechanism": null,
+        "claim_status": "not_applicable"
+      },
+      "design_notes": [
+        "Uses standardized CONNECT-UDP concepts to carry WireGuard traffic over QUIC.",
+        "Designed to traverse networks where direct WireGuard UDP is blocked or degraded."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "Current support is maintained in Mullvad's feature matrix."
+      ]
+    },
+    "transparency": {
+      "source_status": "partial",
+      "specification_status": "technical_overview",
+      "repositories": [
+        {
+          "url": "https://github.com/mullvad/mullvadvpn-app",
+          "license": "GPL-3.0",
+          "scope": "Client integration"
+        }
+      ],
+      "notes": [
+        "The standards base and client are public; Mullvad's complete production deployment is not a standalone reference system."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "No dedicated public assessment of Mullvad's QUIC obfuscation integration was located."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": "2025-09-09",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Rollout announcement, current platform matrix, RFC 9298, and app repository were checked."
+    },
+    "summary": "Mullvad's WireGuard-over-QUIC obfuscation transport, based on MASQUE CONNECT-UDP and typically carried over UDP port 443.",
+    "caveats": [
+      "The standardized MASQUE base does not make Mullvad's entire integration independently deployable.",
+      "It is an obfuscation transport rather than a replacement for WireGuard cryptography."
+    ],
+    "evidence": {
+      "/name": [
+        "mullvad-quic"
+      ],
+      "/introduced": [
+        "mullvad-quic"
+      ],
+      "/technical": [
+        "mullvad-quic",
+        "rfc9298",
+        "wireguard-protocol"
+      ],
+      "/availability": [
+        "mullvad-platforms",
+        "mullvad-quic"
+      ],
+      "/transparency": [
+        "mullvad-app-github",
+        "rfc9298"
+      ],
+      "/verification": [
+        "mullvad-quic"
+      ],
+      "/maintenance": [
+        "mullvad-platforms",
+        "mullvad-app-github"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "nordvpn-nordlynx",
+    "name": "NordLynx",
+    "provider_id": "nordvpn",
+    "deployments": [
+      "NordVPN"
+    ],
+    "scope": "core",
+    "kind": "branded_protocol_variant",
+    "introduced": {
+      "value": "2019",
+      "precision": "year",
+      "notes": "Initial NordLynx release year stated in NordVPN's protocol history."
+    },
+    "status": "active",
+    "purposes": [
+      "general_performance",
+      "privacy_address_management",
+      "post_quantum"
+    ],
+    "technical": {
+      "base_protocols": [
+        "WireGuard",
+        "NordVPN double NAT address-management layer"
+      ],
+      "transports": [
+        "UDP"
+      ],
+      "obfuscation": "none_documented",
+      "cryptography_summary": "Uses WireGuard for tunnel cryptography and a provider-specific double-NAT system to avoid storing a fixed relationship between assigned tunnel addresses and users.",
+      "post_quantum": {
+        "status": "optional",
+        "mechanism": "Additional NIST-standard post-quantum protection layer; exact composition is not recorded in the cited public overview",
+        "claim_status": "vendor_claim"
+      },
+      "design_notes": [
+        "NordVPN explicitly states that WireGuard is open source while its double-NAT component is proprietary.",
+        "Optional post-quantum protection is layered onto compatible NordLynx connections rather than redefining WireGuard itself."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "router"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "The proprietary address-management component is tied to NordVPN's service."
+      ]
+    },
+    "transparency": {
+      "source_status": "base_only",
+      "specification_status": "partial_description",
+      "repositories": [
+        {
+          "url": "https://www.wireguard.com/",
+          "license": "Multiple open-source licenses",
+          "scope": "WireGuard base protocol and implementations only"
+        }
+      ],
+      "notes": [
+        "NordVPN's double-NAT layer is not public, so NordLynx is not classified as fully open source."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "No dedicated public NordLynx protocol or double-NAT assessment was located; unrelated service audits do not satisfy this field."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": "2025-02-20",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Current NordVPN protocol overview, post-quantum rollout statement, and WireGuard materials were checked."
+    },
+    "summary": "NordVPN's WireGuard-based tunnel with a proprietary double-NAT address-management layer and optional provider-described post-quantum protection.",
+    "caveats": [
+      "Only the WireGuard base is public; the differentiating double-NAT layer is not.",
+      "Post-quantum status records the provider's documented rollout, not an independent protocol assessment."
+    ],
+    "evidence": {
+      "/name": [
+        "nord-protocols-2026"
+      ],
+      "/introduced": [
+        "nord-protocols-2026"
+      ],
+      "/technical": [
+        "nord-protocols-2026",
+        "nord-pq-2025",
+        "wireguard-protocol",
+        "nist-fips203"
+      ],
+      "/availability": [
+        "nord-protocols-2026",
+        "nord-pq-2025"
+      ],
+      "/transparency": [
+        "nord-protocols-2026",
+        "wireguard-protocol"
+      ],
+      "/verification": [
+        "nord-protocols-2026"
+      ],
+      "/maintenance": [
+        "nord-protocols-2026",
+        "nord-pq-2025"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "nordvpn-nordwhisper",
+    "name": "NordWhisper",
+    "provider_id": "nordvpn",
+    "deployments": [
+      "NordVPN"
+    ],
+    "scope": "core",
+    "kind": "tunnel_protocol",
+    "introduced": {
+      "value": "2025-01-29",
+      "precision": "day",
+      "notes": "NordVPN's public launch-announcement date."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "censorship_circumvention"
+    ],
+    "technical": {
+      "base_protocols": [
+        "Proprietary web-tunnel design"
+      ],
+      "transports": [
+        "Web-like transport"
+      ],
+      "obfuscation": "built_in",
+      "cryptography_summary": "NordVPN describes a secure web-tunnel approach intended to resemble ordinary internet traffic; a reconstructable cryptographic specification is not public.",
+      "post_quantum": {
+        "status": "none_documented",
+        "mechanism": null,
+        "claim_status": "vendor_claim"
+      },
+      "design_notes": [
+        "Created for environments that restrict conventional VPN protocols.",
+        "The launch was staged and initially covered Windows, Android, and Linux."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "linux",
+        "android"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "The baseline preserves platforms explicitly named at launch; later expansion should be added only with first-party platform evidence."
+      ]
+    },
+    "transparency": {
+      "source_status": "closed",
+      "specification_status": "technical_overview",
+      "repositories": [],
+      "notes": [
+        "No public source or implementable protocol specification was located."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "No dedicated public NordWhisper protocol assessment was located."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": "2025-01-29",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Launch announcement and current NordVPN protocol overview were checked."
+    },
+    "summary": "NordVPN's closed web-like tunnel for restrictive networks, introduced in 2025 as an alternative when standard VPN transports are blocked.",
+    "caveats": [
+      "The public technical detail is insufficient for independent implementation or cryptographic review.",
+      "The encoded platform list is conservative and reflects explicitly sourced launch coverage."
+    ],
+    "evidence": {
+      "/name": [
+        "nordwhisper-launch-2025"
+      ],
+      "/introduced": [
+        "nordwhisper-launch-2025"
+      ],
+      "/technical": [
+        "nordwhisper-launch-2025",
+        "nord-protocols-2026"
+      ],
+      "/availability": [
+        "nordwhisper-launch-2025"
+      ],
+      "/transparency": [
+        "nord-protocols-2026"
+      ],
+      "/verification": [
+        "nord-protocols-2026"
+      ],
+      "/maintenance": [
+        "nord-protocols-2026"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "privatevpn-stealthvpn",
+    "name": "StealthVPN",
+    "provider_id": "privatevpn",
+    "deployments": [
+      "PrivateVPN"
+    ],
+    "scope": "core",
+    "kind": "branded_protocol_stack",
+    "introduced": {
+      "value": null,
+      "precision": "unknown",
+      "notes": "No defensible introduction date was established from the official setup material."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "censorship_circumvention"
+    ],
+    "technical": {
+      "base_protocols": [
+        "OpenVPN",
+        "Shadowsocks"
+      ],
+      "transports": [
+        "TCP"
+      ],
+      "obfuscation": "primary_purpose",
+      "cryptography_summary": "The documented setup carries OpenVPN through a Shadowsocks proxy; each component supplies its own security properties rather than forming a new cryptographic protocol.",
+      "post_quantum": {
+        "status": "none_documented",
+        "mechanism": null,
+        "claim_status": "documented_fact"
+      },
+      "design_notes": [
+        "Classified as a branded stack because it composes existing technologies.",
+        "The official manual exposes the underlying OpenVPN-plus-Shadowsocks arrangement."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows"
+      ],
+      "rollout": "limited",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "The baseline source is the official Windows manual; additional platforms require separate evidence."
+      ]
+    },
+    "transparency": {
+      "source_status": "base_only",
+      "specification_status": "partial_description",
+      "repositories": [],
+      "notes": [
+        "OpenVPN and Shadowsocks are public projects, but PrivateVPN's complete production integration is not published as a reusable implementation."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "No dedicated public assessment of PrivateVPN's StealthVPN stack was located."
+      ]
+    },
+    "maintenance": {
+      "status": "quietly_maintained",
+      "latest_material_update": null,
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "The current official configuration manual was checked."
+    },
+    "summary": "PrivateVPN's branded OpenVPN-over-Shadowsocks stack for evading straightforward VPN blocking, rather than a newly designed cryptographic protocol.",
+    "caveats": [
+      "Only the Windows setup is encoded from the current source.",
+      "Open component projects do not make the provider's complete deployment fully open."
+    ],
+    "evidence": {
+      "/name": [
+        "privatevpn-stealth"
+      ],
+      "/introduced": [
+        "privatevpn-stealth"
+      ],
+      "/technical": [
+        "privatevpn-stealth"
+      ],
+      "/availability": [
+        "privatevpn-stealth"
+      ],
+      "/transparency": [
+        "privatevpn-stealth"
+      ],
+      "/verification": [
+        "privatevpn-stealth"
+      ],
+      "/maintenance": [
+        "privatevpn-stealth"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "proton-stealth",
+    "name": "Stealth",
+    "provider_id": "proton",
+    "deployments": [
+      "Proton VPN"
+    ],
+    "scope": "core",
+    "kind": "branded_protocol_variant",
+    "introduced": {
+      "value": "2022-10-06",
+      "precision": "day",
+      "notes": "Public launch-announcement date."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "censorship_circumvention"
+    ],
+    "technical": {
+      "base_protocols": [
+        "WireGuard"
+      ],
+      "transports": [
+        "TLS over TCP"
+      ],
+      "obfuscation": "primary_purpose",
+      "cryptography_summary": "Encapsulates WireGuard traffic in an obfuscated TLS transport intended to resemble ordinary HTTPS while retaining WireGuard tunnel cryptography.",
+      "post_quantum": {
+        "status": "none_documented",
+        "mechanism": null,
+        "claim_status": "documented_fact"
+      },
+      "design_notes": [
+        "Designed for networks that detect or block ordinary VPN traffic.",
+        "Open Proton client applications expose client-side behavior, but the full production protocol and server are not published as a standalone implementation."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "Current Proton protocol documentation lists broad app support; router use is not encoded for Stealth."
+      ]
+    },
+    "transparency": {
+      "source_status": "partial",
+      "specification_status": "partial_description",
+      "repositories": [
+        {
+          "url": "https://github.com/ProtonVPN",
+          "license": "Repository-specific open-source licenses",
+          "scope": "Proton VPN client applications"
+        }
+      ],
+      "notes": [
+        "Open applications are not equivalent to a public standalone Stealth server or formal protocol specification."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "Public application audits do not substitute for a dedicated Stealth protocol assessment; no such report was located."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": "2022-10-06",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Launch article, current protocol documentation, and current open-source overview were checked."
+    },
+    "summary": "Proton VPN's WireGuard-over-obfuscated-TLS mode for restrictive networks, with public client code but no standalone public server or formal specification.",
+    "caveats": [
+      "The source-status classification is partial, not full.",
+      "No public dedicated protocol audit was found; application-level audits should be described separately."
+    ],
+    "evidence": {
+      "/name": [
+        "proton-stealth-2022"
+      ],
+      "/introduced": [
+        "proton-stealth-2022"
+      ],
+      "/technical": [
+        "proton-stealth-2022",
+        "proton-protocols",
+        "wireguard-protocol"
+      ],
+      "/availability": [
+        "proton-protocols"
+      ],
+      "/transparency": [
+        "proton-open-source-2025"
+      ],
+      "/verification": [
+        "proton-open-source-2025",
+        "proton-protocols"
+      ],
+      "/maintenance": [
+        "proton-protocols",
+        "proton-open-source-2025"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "purevpn-quantum-keys",
+    "name": "Quantum-resistant encryption keys",
+    "provider_id": "purevpn",
+    "deployments": [
+      "PureVPN"
+    ],
+    "scope": "adjacent",
+    "kind": "cryptographic_extension",
+    "introduced": {
+      "value": "2022",
+      "precision": "year",
+      "notes": "Year of PureVPN's public announcement."
+    },
+    "status": "active",
+    "purposes": [
+      "post_quantum"
+    ],
+    "technical": {
+      "base_protocols": [
+        "OpenVPN",
+        "Quantum Origin key generation"
+      ],
+      "transports": [
+        "OpenVPN transport"
+      ],
+      "obfuscation": "none_documented",
+      "cryptography_summary": "The provider describes quantum-generated or quantum-resistant encryption keys for OpenVPN; this is a key-generation extension, not evidence of a standardized post-quantum key-exchange protocol.",
+      "post_quantum": {
+        "status": "claimed",
+        "mechanism": "Quantum Origin-generated keys used with OpenVPN; no standardized post-quantum KEM is established by the cited source",
+        "claim_status": "vendor_claim"
+      },
+      "design_notes": [
+        "Tracked because provider marketing may cause it to be misreported as a proprietary VPN protocol.",
+        "Classified as adjacent to keep key-generation claims separate from tunnel-protocol design."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "unknown"
+      ],
+      "rollout": "unknown",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "The public announcement does not provide a sufficiently precise current platform and rollout matrix."
+      ]
+    },
+    "transparency": {
+      "source_status": "closed",
+      "specification_status": "partial_description",
+      "repositories": [],
+      "notes": [
+        "No public implementation or complete cryptographic construction was located."
+      ]
+    },
+    "verification": {
+      "audit_status": "not_applicable",
+      "audit_ids": [],
+      "notes": [
+        "This entry is not a standalone VPN protocol; the vendor's post-quantum framing is retained as a qualified claim."
+      ]
+    },
+    "maintenance": {
+      "status": "unclear",
+      "latest_material_update": "2022-08-24",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2027-01-09",
+      "basis": "The original provider announcement remains public, but a current detailed rollout statement was not located."
+    },
+    "summary": "PureVPN's provider-described use of quantum-generated encryption keys with OpenVPN, tracked as a cryptographic extension rather than a proprietary tunnel protocol.",
+    "caveats": [
+      "Quantum-generated keys do not by themselves establish post-quantum-secure key exchange.",
+      "The entry is excluded from core protocol statistics.",
+      "Current deployment coverage is unclear."
+    ],
+    "evidence": {
+      "/name": [
+        "purevpn-pq"
+      ],
+      "/introduced": [
+        "purevpn-pq"
+      ],
+      "/technical": [
+        "purevpn-pq",
+        "nist-fips203"
+      ],
+      "/availability": [
+        "purevpn-pq"
+      ],
+      "/transparency": [
+        "purevpn-pq"
+      ],
+      "/verification": [
+        "purevpn-pq"
+      ],
+      "/maintenance": [
+        "purevpn-pq"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "surfshark-dausos",
+    "name": "Dausos",
+    "provider_id": "surfshark",
+    "deployments": [
+      "Surfshark VPN beta"
+    ],
+    "scope": "core",
+    "kind": "tunnel_protocol",
+    "introduced": {
+      "value": "2026-04-13",
+      "precision": "day",
+      "notes": "Public beta announcement date."
+    },
+    "status": "beta",
+    "purposes": [
+      "general_performance",
+      "transport_reliability",
+      "post_quantum",
+      "restricted_networks"
+    ],
+    "technical": {
+      "base_protocols": [
+        "Custom Dausos tunnel",
+        "TLS 1.3-derived handshake"
+      ],
+      "transports": [
+        "HTTPS over TLS 1.3 control channel",
+        "UDP data channel"
+      ],
+      "obfuscation": "built_in",
+      "cryptography_summary": "Surfshark documents hybrid ML-KEM plus classical key agreement, ML-DSA authentication added after audit, and AEGIS-256X2 authenticated encryption.",
+      "post_quantum": {
+        "status": "production",
+        "mechanism": "Hybrid ML-KEM key establishment with ML-DSA authentication in the current beta",
+        "claim_status": "independently_verified"
+      },
+      "design_notes": [
+        "The public Cure53 management summary covers architecture, cryptography, source review, and penetration testing.",
+        "Cure53 recommended a formal specification and threat model; only a two-page public summary is available."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "macos"
+      ],
+      "rollout": "beta",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "As verified, the beta is limited to the macOS App Store build and not the direct-download macOS app."
+      ]
+    },
+    "transparency": {
+      "source_status": "closed",
+      "specification_status": "technical_overview",
+      "repositories": [],
+      "notes": [
+        "Technical articles and an audit summary are public, but source and a formal implementable specification are not."
+      ]
+    },
+    "verification": {
+      "audit_status": "published_dedicated",
+      "audit_ids": [
+        "dausos-2026-cure53"
+      ],
+      "notes": [
+        "Cure53 reported ten findings: eight in scope at Medium or lower and two more severe hosting-environment issues classified out of scope; the majority were remediated and presented for verification."
+      ]
+    },
+    "maintenance": {
+      "status": "beta",
+      "latest_material_update": "2026-06-17",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-08-13",
+      "basis": "Launch, support, test methodology, technical update, latest beta update, and public Cure53 summary were checked."
+    },
+    "summary": "Surfshark's closed post-quantum-oriented tunnel protocol, launched as a limited macOS beta in 2026 with a public Cure53 management summary.",
+    "caveats": [
+      "Beta status and platform coverage can change quickly.",
+      "The public audit document is only a management summary and omits detailed tickets and the exact severity distribution.",
+      "A formal public specification and threat model were not available at verification time."
+    ],
+    "evidence": {
+      "/name": [
+        "surf-dausos-launch-2026"
+      ],
+      "/introduced": [
+        "surf-dausos-launch-2026"
+      ],
+      "/technical": [
+        "surf-dausos-tech-2026",
+        "surf-dausos-update-2026",
+        "surf-dausos-audit-2026",
+        "nist-fips203"
+      ],
+      "/availability": [
+        "surf-dausos-support-2026",
+        "surf-dausos-update-2026"
+      ],
+      "/transparency": [
+        "surf-dausos-audit-2026",
+        "surf-dausos-tech-2026"
+      ],
+      "/verification": [
+        "surf-dausos-audit-2026"
+      ],
+      "/maintenance": [
+        "surf-dausos-update-2026",
+        "surf-dausos-test-2026"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "tunnelbear-ghostbear",
+    "name": "GhostBear",
+    "provider_id": "tunnelbear",
+    "deployments": [
+      "TunnelBear"
+    ],
+    "scope": "core",
+    "kind": "obfuscation_transport",
+    "introduced": {
+      "value": null,
+      "precision": "unknown",
+      "notes": "No defensible first-release date was established from the current support source."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "censorship_circumvention"
+    ],
+    "technical": {
+      "base_protocols": [
+        "TunnelBear VPN tunnel"
+      ],
+      "transports": [
+        "Obfuscated provider transport"
+      ],
+      "obfuscation": "primary_purpose",
+      "cryptography_summary": "GhostBear changes the appearance of VPN traffic and relies on TunnelBear's underlying tunnel for confidentiality; detailed protocol mechanics are not public.",
+      "post_quantum": {
+        "status": "not_applicable",
+        "mechanism": null,
+        "claim_status": "not_applicable"
+      },
+      "design_notes": [
+        "Intended only when networks interfere with ordinary VPN connections.",
+        "Not supported on iOS and not available in TunnelBear 5 for macOS according to the cited support article."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "android"
+      ],
+      "rollout": "limited",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "macOS support applies to TunnelBear 4, not version 5; iOS is unsupported."
+      ]
+    },
+    "transparency": {
+      "source_status": "closed",
+      "specification_status": "partial_description",
+      "repositories": [],
+      "notes": [
+        "No public source or implementable GhostBear specification was located."
+      ]
+    },
+    "verification": {
+      "audit_status": "published_related",
+      "audit_ids": [
+        "tunnelbear-2024-cure53"
+      ],
+      "notes": [
+        "TunnelBear's broad 2024 Cure53 assessment is related service evidence, not a dedicated GhostBear protocol audit."
+      ]
+    },
+    "maintenance": {
+      "status": "quietly_maintained",
+      "latest_material_update": "2023-03-22",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Current support material and the latest normalized public TunnelBear assessment were checked."
+    },
+    "summary": "TunnelBear's closed traffic-obfuscation mode for restrictive networks, layered on the provider's tunnel and available only on selected app versions and platforms.",
+    "caveats": [
+      "The 2024 Cure53 report is related evidence, not a dedicated GhostBear design audit.",
+      "Platform support is version-sensitive.",
+      "GhostBear is an obfuscation layer rather than a separate cryptographic tunnel."
+    ],
+    "evidence": {
+      "/name": [
+        "tunnelbear-ghostbear"
+      ],
+      "/introduced": [
+        "tunnelbear-ghostbear"
+      ],
+      "/technical": [
+        "tunnelbear-ghostbear"
+      ],
+      "/availability": [
+        "tunnelbear-ghostbear"
+      ],
+      "/transparency": [
+        "tunnelbear-ghostbear"
+      ],
+      "/verification": [
+        "tunnelbear-audit-2024"
+      ],
+      "/maintenance": [
+        "tunnelbear-ghostbear",
+        "tunnelbear-audit-2024"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "vyprvpn-chameleon",
+    "name": "Chameleon",
+    "provider_id": "vyprvpn",
+    "deployments": [
+      "VyprVPN"
+    ],
+    "scope": "core",
+    "kind": "branded_protocol_variant",
+    "introduced": {
+      "value": null,
+      "precision": "unknown",
+      "notes": "The current official overview does not establish a sufficiently reliable first-release date."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "censorship_circumvention"
+    ],
+    "technical": {
+      "base_protocols": [
+        "OpenVPN"
+      ],
+      "transports": [
+        "TCP",
+        "UDP"
+      ],
+      "obfuscation": "primary_purpose",
+      "cryptography_summary": "Keeps OpenVPN encryption while scrambling recognizable packet metadata with a proprietary layer.",
+      "post_quantum": {
+        "status": "none_documented",
+        "mechanism": null,
+        "claim_status": "vendor_claim"
+      },
+      "design_notes": [
+        "Targets deep-packet-inspection systems that recognize ordinary OpenVPN metadata.",
+        "The differentiating scrambling mechanism is not public."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "android",
+        "ios",
+        "router"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "The provider documents broad app and router availability."
+      ]
+    },
+    "transparency": {
+      "source_status": "base_only",
+      "specification_status": "partial_description",
+      "repositories": [],
+      "notes": [
+        "OpenVPN is public; the Chameleon scrambling layer is proprietary."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "No dedicated public Chameleon protocol assessment was located; other VyprVPN audits are not substituted."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": null,
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Current official Chameleon documentation was checked."
+    },
+    "summary": "VyprVPN's proprietary OpenVPN variant that scrambles recognizable packet metadata for use on networks that identify or block conventional VPN traffic.",
+    "caveats": [
+      "Only the OpenVPN base is public.",
+      "Provider anti-censorship claims are not a substitute for a public dedicated assessment."
+    ],
+    "evidence": {
+      "/name": [
+        "vypr-chameleon"
+      ],
+      "/introduced": [
+        "vypr-chameleon"
+      ],
+      "/technical": [
+        "vypr-chameleon"
+      ],
+      "/availability": [
+        "vypr-chameleon"
+      ],
+      "/transparency": [
+        "vypr-chameleon"
+      ],
+      "/verification": [
+        "vypr-chameleon"
+      ],
+      "/maintenance": [
+        "vypr-chameleon"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "windscribe-stealth",
+    "name": "Stealth",
+    "provider_id": "windscribe",
+    "deployments": [
+      "Windscribe"
+    ],
+    "scope": "core",
+    "kind": "branded_protocol_stack",
+    "introduced": {
+      "value": null,
+      "precision": "unknown",
+      "notes": "No defensible first-release date was established from the current handbook."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "censorship_circumvention"
+    ],
+    "technical": {
+      "base_protocols": [
+        "OpenVPN",
+        "stunnel"
+      ],
+      "transports": [
+        "TLS over TCP"
+      ],
+      "obfuscation": "primary_purpose",
+      "cryptography_summary": "Wraps OpenVPN in a TLS tunnel using stunnel, so the provider mode composes existing technologies rather than defining a new cryptographic handshake.",
+      "post_quantum": {
+        "status": "none_documented",
+        "mechanism": null,
+        "claim_status": "documented_fact"
+      },
+      "design_notes": [
+        "Intended to make OpenVPN traffic resemble ordinary TLS.",
+        "Classified as a branded stack to distinguish composition from a provider-invented tunnel protocol."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "The official handbook documents the mode in Windscribe apps."
+      ]
+    },
+    "transparency": {
+      "source_status": "base_only",
+      "specification_status": "partial_description",
+      "repositories": [],
+      "notes": [
+        "OpenVPN and stunnel are open; the provider's production configuration and integration are not published as a standalone implementation."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "No dedicated public assessment of Windscribe's Stealth stack was located."
+      ]
+    },
+    "maintenance": {
+      "status": "quietly_maintained",
+      "latest_material_update": null,
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Current Windscribe handbook documentation was checked."
+    },
+    "summary": "Windscribe's OpenVPN-over-stunnel mode, using an extra TLS layer to make VPN traffic resemble ordinary encrypted web transport.",
+    "caveats": [
+      "Open component projects do not make the full provider deployment fully open.",
+      "It is a composed transport stack rather than a new VPN cryptographic protocol."
+    ],
+    "evidence": {
+      "/name": [
+        "wind-handbook"
+      ],
+      "/introduced": [
+        "wind-handbook"
+      ],
+      "/technical": [
+        "wind-handbook"
+      ],
+      "/availability": [
+        "wind-handbook"
+      ],
+      "/transparency": [
+        "wind-handbook"
+      ],
+      "/verification": [
+        "wind-handbook"
+      ],
+      "/maintenance": [
+        "wind-handbook"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "windscribe-wstunnel",
+    "name": "WStunnel",
+    "provider_id": "windscribe",
+    "deployments": [
+      "Windscribe"
+    ],
+    "scope": "core",
+    "kind": "branded_protocol_stack",
+    "introduced": {
+      "value": null,
+      "precision": "unknown",
+      "notes": "The dated support article is not assumed to be the original product-introduction date."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "censorship_circumvention"
+    ],
+    "technical": {
+      "base_protocols": [
+        "OpenVPN",
+        "WebSocket tunnel"
+      ],
+      "transports": [
+        "WebSocket",
+        "TCP"
+      ],
+      "obfuscation": "primary_purpose",
+      "cryptography_summary": "Carries OpenVPN through a WebSocket tunnel; OpenVPN remains the VPN cryptographic protocol.",
+      "post_quantum": {
+        "status": "none_documented",
+        "mechanism": null,
+        "claim_status": "documented_fact"
+      },
+      "design_notes": [
+        "Used when conventional VPN transports are blocked but WebSocket connections are permitted.",
+        "Classified as a branded stack rather than a newly invented cryptographic protocol."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "Windscribe documents WStunnel for desktop and mobile applications."
+      ]
+    },
+    "transparency": {
+      "source_status": "base_only",
+      "specification_status": "partial_description",
+      "repositories": [],
+      "notes": [
+        "The component concepts are public, but the production integration is not published as a complete reference deployment."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "No dedicated public assessment of Windscribe's WStunnel integration was located."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": "2025-10-28",
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Current WStunnel support article and protocol handbook were checked."
+    },
+    "summary": "Windscribe's OpenVPN-over-WebSocket mode for networks where ordinary VPN transports are blocked but web-style socket traffic remains usable.",
+    "caveats": [
+      "The support-article date is not treated as the original launch date.",
+      "WStunnel is a transport composition, not a separate VPN cryptographic protocol."
+    ],
+    "evidence": {
+      "/name": [
+        "wind-wstunnel"
+      ],
+      "/introduced": [
+        "wind-wstunnel"
+      ],
+      "/technical": [
+        "wind-wstunnel",
+        "wind-handbook"
+      ],
+      "/availability": [
+        "wind-wstunnel"
+      ],
+      "/transparency": [
+        "wind-wstunnel",
+        "wind-handbook"
+      ],
+      "/verification": [
+        "wind-wstunnel"
+      ],
+      "/maintenance": [
+        "wind-wstunnel",
+        "wind-handbook"
+      ]
+    }
+  },
+  {
+    "$schema": "../../schema/protocol.schema.json",
+    "id": "xvpn-everest",
+    "name": "Everest",
+    "provider_id": "xvpn",
+    "deployments": [
+      "X-VPN"
+    ],
+    "scope": "core",
+    "kind": "tunnel_protocol",
+    "introduced": {
+      "value": null,
+      "precision": "unknown",
+      "notes": "No reliable first-release date was established from the current official protocol page."
+    },
+    "status": "active",
+    "purposes": [
+      "restricted_networks",
+      "general_performance",
+      "transport_reliability"
+    ],
+    "technical": {
+      "base_protocols": [
+        "Proprietary Everest tunnel family"
+      ],
+      "transports": [
+        "TCP",
+        "UDP",
+        "HTTP-like modes",
+        "TLS-like modes"
+      ],
+      "obfuscation": "built_in",
+      "cryptography_summary": "X-VPN describes AES-256 protection and multiple automatically selected protocol modes; sufficient public detail for independent reconstruction was not located.",
+      "post_quantum": {
+        "status": "none_documented",
+        "mechanism": null,
+        "claim_status": "vendor_claim"
+      },
+      "design_notes": [
+        "The public product uses multiple Everest variants rather than exposing a complete formal specification.",
+        "Mode names and selection behavior should be captured in a future provider-specific deep review if first-party documentation improves."
+      ]
+    },
+    "availability": {
+      "platforms": [
+        "unknown"
+      ],
+      "rollout": "general",
+      "external_use": "provider_exclusive",
+      "notes": [
+        "The official protocol page establishes product use but the baseline avoids inferring a precise per-platform matrix."
+      ]
+    },
+    "transparency": {
+      "source_status": "closed",
+      "specification_status": "partial_description",
+      "repositories": [],
+      "notes": [
+        "No public source, formal specification, or reusable server implementation was located."
+      ]
+    },
+    "verification": {
+      "audit_status": "no_public_protocol_audit_found",
+      "audit_ids": [],
+      "notes": [
+        "No dedicated public Everest protocol assessment was located."
+      ]
+    },
+    "maintenance": {
+      "status": "active",
+      "latest_material_update": null,
+      "last_verified": "2026-07-13",
+      "next_review_due": "2026-10-13",
+      "basis": "Current official X-VPN protocol documentation was checked."
+    },
+    "summary": "X-VPN's closed proprietary tunnel family, exposed through several automatically selected transport modes but documented only at a high level.",
+    "caveats": [
+      "The public documentation is sparse and many technical claims remain provider descriptions.",
+      "Current platform-specific mode coverage requires further first-party evidence."
+    ],
+    "evidence": {
+      "/name": [
+        "xvpn-protocols"
+      ],
+      "/introduced": [
+        "xvpn-protocols"
+      ],
+      "/technical": [
+        "xvpn-protocols"
+      ],
+      "/availability": [
+        "xvpn-protocols"
+      ],
+      "/transparency": [
+        "xvpn-protocols"
+      ],
+      "/verification": [
+        "xvpn-protocols"
+      ],
+      "/maintenance": [
+        "xvpn-protocols"
+      ]
+    }
+  }
+]

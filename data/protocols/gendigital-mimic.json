@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "gendigital-mimic",
+  "name": "Mimic",
+  "provider_id": "gendigital",
+  "deployments": ["Norton VPN", "Avast SecureLine VPN", "AVG Secure VPN"],
+  "scope": "core",
+  "kind": "tunnel_protocol",
+  "introduced": {"value": null, "precision": "unknown", "notes": "A reliable first-production date across the three Gen Digital brands was not established."},
+  "status": "active",
+  "purposes": ["restricted_networks", "censorship_circumvention", "post_quantum"],
+  "technical": {
+    "base_protocols": ["Proprietary TLS 1.3-based tunnel"],
+    "transports": ["TLS over TCP"],
+    "obfuscation": "built_in",
+    "cryptography_summary": "Uses a customized TLS 1.3 stack; the public security summary confirms patched post-quantum cipher-suite support but does not publish a complete protocol specification.",
+    "post_quantum": {"status": "production", "mechanism": "Customized post-quantum-capable TLS 1.3 cipher suites; exact current composition is not fully public", "claim_status": "independently_verified"},
+    "design_notes": ["Mimics ordinary HTTPS behavior and varies observable behavior by session.", "The 2025 assessment found older ALPN behavior detectable; version 7 corrected the in-scope implementation while older deployed versions remained susceptible at the report date."]
+  },
+  "availability": {"platforms": ["windows", "macos", "android", "ios"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["The shared protocol is exposed under separate consumer brands."]},
+  "transparency": {"source_status": "closed", "specification_status": "technical_overview", "repositories": [], "notes": ["A security executive summary is public, but source and a reconstructable protocol specification are not."]},
+  "verification": {"audit_status": "published_dedicated", "audit_ids": ["mimic-2025-versprite"], "notes": ["The public executive summary describes seven issues and their remediation but is not the complete technical report."]},
+  "maintenance": {"status": "active", "latest_material_update": "2025-11-24", "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Current brand support pages and the VerSprite public executive summary were checked."},
+  "summary": "A closed Gen Digital TLS-based tunnel shared by Norton, Avast, and AVG VPN products, designed to resemble web traffic and assessed publicly in 2025.",
+  "caveats": ["The exact post-quantum construction and full design remain non-public.", "Remediation statements for the assessed version do not establish that every legacy client or server was upgraded."],
+  "evidence": {"/name": ["norton-protocols", "avast-mimic", "avg-mimic"], "/introduced": ["norton-protocols"], "/technical": ["norton-protocols", "norton-mimic-audit-2025"], "/availability": ["norton-protocols", "avast-mimic", "avg-mimic"], "/transparency": ["norton-mimic-audit-2025"], "/verification": ["norton-mimic-audit-2025"], "/maintenance": ["norton-protocols", "norton-mimic-audit-2025"]}
+}

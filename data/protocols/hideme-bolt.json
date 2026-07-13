@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "hideme-bolt",
+  "name": "Bolt",
+  "provider_id": "hideme",
+  "deployments": ["hide.me VPN for Windows"],
+  "scope": "adjacent",
+  "kind": "transport_accelerator",
+  "introduced": {"value": null, "precision": "unknown", "notes": "No defensible introduction date was established from the current product page."},
+  "status": "active",
+  "purposes": ["general_performance", "transport_reliability"],
+  "technical": {
+    "base_protocols": ["TCP acceleration layer"],
+    "transports": ["TLS 1.3 over TCP"],
+    "obfuscation": "none_documented",
+    "cryptography_summary": "The vendor describes a TLS 1.3 encrypted TCP transport optimization; Bolt does not replace the selected VPN tunnel protocol.",
+    "post_quantum": {"status": "not_applicable", "mechanism": null, "claim_status": "not_applicable"},
+    "design_notes": ["Categorized as adjacent because it accelerates TCP transport alongside existing VPN protocols.", "The provider positions it as mitigation for TCP-over-TCP performance problems."]
+  },
+  "availability": {"platforms": ["windows"], "rollout": "limited", "external_use": "provider_exclusive", "notes": ["The official page identifies Windows support."]},
+  "transparency": {"source_status": "closed", "specification_status": "partial_description", "repositories": [], "notes": ["No source or implementable specification was located."]},
+  "verification": {"audit_status": "not_applicable", "audit_ids": [], "notes": ["Bolt is retained for taxonomy completeness but excluded from core protocol-audit statistics."]},
+  "maintenance": {"status": "quietly_maintained", "latest_material_update": null, "last_verified": "2026-07-13", "next_review_due": "2027-01-09", "basis": "Current product documentation still presents Bolt as a Windows feature."},
+  "summary": "A Windows-only TLS 1.3 TCP acceleration feature used with hide.me's VPN protocols, tracked as adjacent technology rather than a standalone VPN protocol.",
+  "caveats": ["Vendor performance figures are not treated as independent benchmarks.", "Including Bolt in a protocol count would inflate the result, so core statistics exclude it."],
+  "evidence": {"/name": ["hideme-bolt"], "/introduced": ["hideme-bolt"], "/technical": ["hideme-bolt"], "/availability": ["hideme-bolt"], "/transparency": ["hideme-bolt"], "/verification": ["hideme-bolt"], "/maintenance": ["hideme-bolt"]}
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "mullvad-lwo",
+  "name": "LWO",
+  "provider_id": "mullvad",
+  "deployments": ["Mullvad VPN"],
+  "scope": "core",
+  "kind": "obfuscation_transport",
+  "introduced": {"value": "2025-11-12", "precision": "day", "notes": "Public release announcement date."},
+  "status": "active",
+  "purposes": ["restricted_networks", "censorship_circumvention", "general_performance"],
+  "technical": {
+    "base_protocols": ["WireGuard"],
+    "transports": ["UDP"],
+    "obfuscation": "primary_purpose",
+    "cryptography_summary": "Preserves WireGuard's encrypted payload and modifies observable header and packet characteristics; it does not replace WireGuard's handshake.",
+    "post_quantum": {"status": "not_applicable", "mechanism": null, "claim_status": "not_applicable"},
+    "design_notes": ["LWO is Mullvad's lightweight WireGuard obfuscation mode.", "It is represented as an obfuscation transport, not as a standalone cryptographic tunnel."]
+  },
+  "availability": {"platforms": ["windows", "macos", "linux", "android", "ios"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["Current platform support is drawn from Mullvad's maintained feature matrix."]},
+  "transparency": {"source_status": "partial", "specification_status": "technical_overview", "repositories": [{"url": "https://github.com/mullvad/mullvadvpn-app", "license": "GPL-3.0", "scope": "Client-side integration"}], "notes": ["Client behavior is visible in the app source, but a standalone implementable protocol specification and full server deployment are not published."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["No dedicated public LWO assessment was located."]},
+  "maintenance": {"status": "active", "latest_material_update": "2025-11-12", "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Launch material, current platform matrix, and app repository were checked."},
+  "summary": "Mullvad's lightweight WireGuard header and packet obfuscation mode for networks that recognize or interfere with ordinary WireGuard traffic.",
+  "caveats": ["LWO changes traffic appearance but does not create a new cryptographic VPN protocol.", "No public dedicated third-party assessment was located."],
+  "evidence": {"/name": ["mullvad-lwo"], "/introduced": ["mullvad-lwo"], "/technical": ["mullvad-lwo", "wireguard-protocol"], "/availability": ["mullvad-platforms", "mullvad-lwo"], "/transparency": ["mullvad-app-github", "mullvad-lwo"], "/verification": ["mullvad-lwo"], "/maintenance": ["mullvad-platforms", "mullvad-app-github"]}
+}

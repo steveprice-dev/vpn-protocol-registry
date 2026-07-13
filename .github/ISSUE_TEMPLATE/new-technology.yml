@@ -1,0 +1,49 @@
+name: Propose a new technology
+description: Propose a provider-developed protocol or adjacent technology for triage.
+title: "Candidate: "
+labels: ["candidate", "needs-verification"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Technology and provider
+      placeholder: Protocol name — provider
+    validations:
+      required: true
+  - type: dropdown
+    id: candidate_kind
+    attributes:
+      label: Likely kind
+      options:
+        - Tunnel protocol
+        - Branded protocol variant
+        - Branded protocol stack
+        - Obfuscation transport
+        - Protocol implementation
+        - Traffic-analysis defense
+        - Transport accelerator
+        - Cryptographic extension
+        - Unclear
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence for existence and current deployment
+      description: Include first-party URLs and dates. Add code, specifications, or audits when available.
+    validations:
+      required: true
+  - type: textarea
+    id: distinction
+    attributes:
+      label: Material distinction
+      description: Explain what differs from a standard protocol, implementation, mode, or marketing label.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I checked data/research-status.json for an existing, excluded, consolidated, or watchlist entry.
+          required: true

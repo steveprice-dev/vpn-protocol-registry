@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "mullvad-quic-obfuscation",
+  "name": "QUIC obfuscation",
+  "provider_id": "mullvad",
+  "deployments": ["Mullvad VPN"],
+  "scope": "core",
+  "kind": "obfuscation_transport",
+  "introduced": {"value": "2025-09-09", "precision": "day", "notes": "Public rollout announcement date."},
+  "status": "active",
+  "purposes": ["restricted_networks", "censorship_circumvention", "transport_reliability"],
+  "technical": {
+    "base_protocols": ["WireGuard", "MASQUE CONNECT-UDP (RFC 9298)"],
+    "transports": ["QUIC", "UDP 443"],
+    "obfuscation": "primary_purpose",
+    "cryptography_summary": "Wraps WireGuard datagrams in an HTTP/3 MASQUE-style QUIC transport; WireGuard continues to provide tunnel cryptography.",
+    "post_quantum": {"status": "not_applicable", "mechanism": null, "claim_status": "not_applicable"},
+    "design_notes": ["Uses standardized CONNECT-UDP concepts to carry WireGuard traffic over QUIC.", "Designed to traverse networks where direct WireGuard UDP is blocked or degraded."]
+  },
+  "availability": {"platforms": ["windows", "macos", "linux", "android", "ios"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["Current support is maintained in Mullvad's feature matrix."]},
+  "transparency": {"source_status": "partial", "specification_status": "technical_overview", "repositories": [{"url": "https://github.com/mullvad/mullvadvpn-app", "license": "GPL-3.0", "scope": "Client integration"}], "notes": ["The standards base and client are public; Mullvad's complete production deployment is not a standalone reference system."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["No dedicated public assessment of Mullvad's QUIC obfuscation integration was located."]},
+  "maintenance": {"status": "active", "latest_material_update": "2025-09-09", "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Rollout announcement, current platform matrix, RFC 9298, and app repository were checked."},
+  "summary": "Mullvad's WireGuard-over-QUIC obfuscation transport, based on MASQUE CONNECT-UDP and typically carried over UDP port 443.",
+  "caveats": ["The standardized MASQUE base does not make Mullvad's entire integration independently deployable.", "It is an obfuscation transport rather than a replacement for WireGuard cryptography."],
+  "evidence": {"/name": ["mullvad-quic"], "/introduced": ["mullvad-quic"], "/technical": ["mullvad-quic", "rfc9298", "wireguard-protocol"], "/availability": ["mullvad-platforms", "mullvad-quic"], "/transparency": ["mullvad-app-github", "rfc9298"], "/verification": ["mullvad-quic"], "/maintenance": ["mullvad-platforms", "mullvad-app-github"]}
+}

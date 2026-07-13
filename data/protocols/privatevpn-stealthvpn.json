@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "privatevpn-stealthvpn",
+  "name": "StealthVPN",
+  "provider_id": "privatevpn",
+  "deployments": ["PrivateVPN"],
+  "scope": "core",
+  "kind": "branded_protocol_stack",
+  "introduced": {"value": null, "precision": "unknown", "notes": "No defensible introduction date was established from the official setup material."},
+  "status": "active",
+  "purposes": ["restricted_networks", "censorship_circumvention"],
+  "technical": {
+    "base_protocols": ["OpenVPN", "Shadowsocks"],
+    "transports": ["TCP"],
+    "obfuscation": "primary_purpose",
+    "cryptography_summary": "The documented setup carries OpenVPN through a Shadowsocks proxy; each component supplies its own security properties rather than forming a new cryptographic protocol.",
+    "post_quantum": {"status": "none_documented", "mechanism": null, "claim_status": "documented_fact"},
+    "design_notes": ["Classified as a branded stack because it composes existing technologies.", "The official manual exposes the underlying OpenVPN-plus-Shadowsocks arrangement."]
+  },
+  "availability": {"platforms": ["windows"], "rollout": "limited", "external_use": "provider_exclusive", "notes": ["The baseline source is the official Windows manual; additional platforms require separate evidence."]},
+  "transparency": {"source_status": "base_only", "specification_status": "partial_description", "repositories": [], "notes": ["OpenVPN and Shadowsocks are public projects, but PrivateVPN's complete production integration is not published as a reusable implementation."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["No dedicated public assessment of PrivateVPN's StealthVPN stack was located."]},
+  "maintenance": {"status": "quietly_maintained", "latest_material_update": null, "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "The current official configuration manual was checked."},
+  "summary": "PrivateVPN's branded OpenVPN-over-Shadowsocks stack for evading straightforward VPN blocking, rather than a newly designed cryptographic protocol.",
+  "caveats": ["Only the Windows setup is encoded from the current source.", "Open component projects do not make the provider's complete deployment fully open."],
+  "evidence": {"/name": ["privatevpn-stealth"], "/introduced": ["privatevpn-stealth"], "/technical": ["privatevpn-stealth"], "/availability": ["privatevpn-stealth"], "/transparency": ["privatevpn-stealth"], "/verification": ["privatevpn-stealth"], "/maintenance": ["privatevpn-stealth"]}
+}

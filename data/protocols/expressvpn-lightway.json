@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "expressvpn-lightway",
+  "name": "Lightway",
+  "provider_id": "expressvpn",
+  "deployments": ["ExpressVPN", "Open-source Lightway implementations"],
+  "scope": "core",
+  "kind": "tunnel_protocol",
+  "introduced": {"value": "2020-05-04", "precision": "day", "notes": "Public unveiling date recorded in ExpressVPN's Lightway history."},
+  "status": "active",
+  "purposes": ["general_performance", "mobile_efficiency", "transport_reliability", "post_quantum"],
+  "technical": {
+    "base_protocols": ["Lightway protocol", "wolfSSL"],
+    "transports": ["UDP", "TCP"],
+    "obfuscation": "optional",
+    "cryptography_summary": "The current Rust implementation uses TLS 1.3 concepts and wolfSSL; ExpressVPN documents hybrid post-quantum key establishment in production.",
+    "post_quantum": {"status": "production", "mechanism": "Hybrid ML-KEM and classical key establishment", "claim_status": "documented_fact"},
+    "design_notes": ["The maintained implementation was rewritten in Rust.", "Connection migration is intended to reduce disruption when devices change networks."]
+  },
+  "availability": {"platforms": ["windows", "macos", "linux", "android", "ios", "router"], "rollout": "general", "external_use": "open_implementation", "notes": ["The core implementation is public, while ExpressVPN's production service remains provider-operated."]},
+  "transparency": {"source_status": "full", "specification_status": "public", "repositories": [{"url": "https://github.com/expressvpn/lightway", "license": "AGPL-3.0", "scope": "Current Rust client, server, protocol, and bindings"}, {"url": "https://github.com/expressvpn/lightway-core", "license": "GPL-2.0", "scope": "Earlier C core implementation"}], "notes": ["Source, protocol materials, and multiple complete assessment reports are public."]},
+  "verification": {"audit_status": "published_dedicated", "audit_ids": ["lightway-2021-cure53", "lightway-2022-cure53", "lightway-rust-2024-cure53", "lightway-rust-2024-praetorian"], "notes": ["Four dedicated public assessments are indexed; findings are preserved at their original severities before remediation."]},
+  "maintenance": {"status": "active", "latest_material_update": "2025-02-17", "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Current Rust repository, post-quantum announcement, protocol page, and public audit reports were checked."},
+  "summary": "ExpressVPN's open VPN tunnel protocol, now implemented in Rust, with public client/server code, hybrid post-quantum deployment, and repeated dedicated audits.",
+  "caveats": ["Audit results apply to identified versions and scopes, not automatically to every later release.", "Open core code does not make the commercial service's entire infrastructure open source."],
+  "evidence": {"/name": ["express-lightway-page"], "/introduced": ["express-lightway-page"], "/technical": ["express-lightway-github", "express-lightway-pq-2025"], "/availability": ["express-lightway-page", "express-lightway-github"], "/transparency": ["express-lightway-github"], "/verification": ["cure53-lightway-2021", "cure53-lightway-2022", "cure53-lightway-2024", "praetorian-lightway-2024", "express-lightway-rust-audits-2025"], "/maintenance": ["express-lightway-github", "express-lightway-pq-2025"]}
+}

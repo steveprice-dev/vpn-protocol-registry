@@ -1,0 +1,149 @@
+{
+  "as_of": "2026-07-13",
+  "providers": [
+    {
+      "id": "adguard",
+      "name": "AdGuard VPN",
+      "organization": "AdGuard Software Limited",
+      "brands": ["AdGuard VPN", "TrustTunnel"],
+      "website": "https://adguard-vpn.com/",
+      "source_ids": ["trusttunnel-launch-2026", "trusttunnel-github"]
+    },
+    {
+      "id": "amnezia",
+      "name": "Amnezia VPN",
+      "organization": "Internet Freedom Foundation / Amnezia project",
+      "brands": ["Amnezia VPN", "Amnezia Premium", "Amnezia Free"],
+      "website": "https://amnezia.org/",
+      "source_ids": ["amnezia-docs", "amnezia-github"]
+    },
+    {
+      "id": "astrill",
+      "name": "Astrill VPN",
+      "organization": "Astrill",
+      "brands": ["Astrill VPN"],
+      "website": "https://www.astrill.com/",
+      "source_ids": ["astrill-protocols"]
+    },
+    {
+      "id": "expressvpn",
+      "name": "ExpressVPN",
+      "organization": "Express Technologies Ltd.",
+      "brands": ["ExpressVPN"],
+      "website": "https://www.expressvpn.com/",
+      "source_ids": ["express-lightway-page", "express-lightway-github"]
+    },
+    {
+      "id": "gendigital",
+      "name": "Gen Digital",
+      "organization": "Gen Digital Inc.",
+      "brands": ["Norton VPN", "Avast SecureLine VPN", "AVG Secure VPN"],
+      "website": "https://www.gendigital.com/",
+      "source_ids": ["norton-protocols", "avast-mimic", "avg-mimic"]
+    },
+    {
+      "id": "hideme",
+      "name": "hide.me",
+      "organization": "eVenture Ltd.",
+      "brands": ["hide.me VPN"],
+      "website": "https://hide.me/",
+      "source_ids": ["hideme-bolt"]
+    },
+    {
+      "id": "hotspotshield",
+      "name": "Hotspot Shield",
+      "organization": "Aura",
+      "brands": ["Hotspot Shield"],
+      "website": "https://www.hotspotshield.com/",
+      "source_ids": ["hotspot-hydra", "hotspot-hydra-audit-policy"]
+    },
+    {
+      "id": "keepsolid",
+      "name": "VPN Unlimited",
+      "organization": "KeepSolid Inc.",
+      "brands": ["VPN Unlimited", "KeepSolid"],
+      "website": "https://www.vpnunlimited.com/",
+      "source_ids": ["keepsolid-wise"]
+    },
+    {
+      "id": "mullvad",
+      "name": "Mullvad VPN",
+      "organization": "Mullvad VPN AB",
+      "brands": ["Mullvad VPN"],
+      "website": "https://mullvad.net/",
+      "source_ids": ["mullvad-platforms", "mullvad-app-github"]
+    },
+    {
+      "id": "nordvpn",
+      "name": "NordVPN",
+      "organization": "Nord Security",
+      "brands": ["NordVPN"],
+      "website": "https://nordvpn.com/",
+      "source_ids": ["nord-protocols-2026", "nordwhisper-launch-2025"]
+    },
+    {
+      "id": "privatevpn",
+      "name": "PrivateVPN",
+      "organization": "PrivateVPN Global AB",
+      "brands": ["PrivateVPN"],
+      "website": "https://privatevpn.com/",
+      "source_ids": ["privatevpn-stealth"]
+    },
+    {
+      "id": "proton",
+      "name": "Proton VPN",
+      "organization": "Proton AG",
+      "brands": ["Proton VPN"],
+      "website": "https://protonvpn.com/",
+      "source_ids": ["proton-stealth-2022", "proton-open-source-2025"]
+    },
+    {
+      "id": "purevpn",
+      "name": "PureVPN",
+      "organization": "GZ Systems Limited",
+      "brands": ["PureVPN"],
+      "website": "https://www.purevpn.com/",
+      "source_ids": ["purevpn-pq"]
+    },
+    {
+      "id": "surfshark",
+      "name": "Surfshark",
+      "organization": "Surfshark B.V.",
+      "brands": ["Surfshark"],
+      "website": "https://surfshark.com/",
+      "source_ids": ["surf-dausos-launch-2026", "surf-dausos-support-2026"]
+    },
+    {
+      "id": "tunnelbear",
+      "name": "TunnelBear",
+      "organization": "TunnelBear LLC",
+      "brands": ["TunnelBear"],
+      "website": "https://www.tunnelbear.com/",
+      "source_ids": ["tunnelbear-ghostbear", "tunnelbear-audit-2024"]
+    },
+    {
+      "id": "vyprvpn",
+      "name": "VyprVPN",
+      "organization": "Certida LLC",
+      "brands": ["VyprVPN"],
+      "website": "https://www.vyprvpn.com/",
+      "source_ids": ["vypr-chameleon"]
+    },
+    {
+      "id": "windscribe",
+      "name": "Windscribe",
+      "organization": "Windscribe Limited",
+      "brands": ["Windscribe"],
+      "website": "https://windscribe.com/",
+      "source_ids": ["wind-wstunnel", "wind-handbook"]
+    },
+    {
+      "id": "xvpn",
+      "name": "X-VPN",
+      "organization": "Free Connected Limited",
+      "brands": ["X-VPN"],
+      "website": "https://xvpn.io/",
+      "source_ids": ["xvpn-protocols"]
+    }
+  ]
+}

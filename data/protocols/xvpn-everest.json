@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "xvpn-everest",
+  "name": "Everest",
+  "provider_id": "xvpn",
+  "deployments": ["X-VPN"],
+  "scope": "core",
+  "kind": "tunnel_protocol",
+  "introduced": {"value": null, "precision": "unknown", "notes": "No reliable first-release date was established from the current official protocol page."},
+  "status": "active",
+  "purposes": ["restricted_networks", "general_performance", "transport_reliability"],
+  "technical": {
+    "base_protocols": ["Proprietary Everest tunnel family"],
+    "transports": ["TCP", "UDP", "HTTP-like modes", "TLS-like modes"],
+    "obfuscation": "built_in",
+    "cryptography_summary": "X-VPN describes AES-256 protection and multiple automatically selected protocol modes; sufficient public detail for independent reconstruction was not located.",
+    "post_quantum": {"status": "none_documented", "mechanism": null, "claim_status": "vendor_claim"},
+    "design_notes": ["The public product uses multiple Everest variants rather than exposing a complete formal specification.", "Mode names and selection behavior should be captured in a future provider-specific deep review if first-party documentation improves."]
+  },
+  "availability": {"platforms": ["unknown"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["The official protocol page establishes product use but the baseline avoids inferring a precise per-platform matrix."]},
+  "transparency": {"source_status": "closed", "specification_status": "partial_description", "repositories": [], "notes": ["No public source, formal specification, or reusable server implementation was located."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["No dedicated public Everest protocol assessment was located."]},
+  "maintenance": {"status": "active", "latest_material_update": null, "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Current official X-VPN protocol documentation was checked."},
+  "summary": "X-VPN's closed proprietary tunnel family, exposed through several automatically selected transport modes but documented only at a high level.",
+  "caveats": ["The public documentation is sparse and many technical claims remain provider descriptions.", "Current platform-specific mode coverage requires further first-party evidence."],
+  "evidence": {"/name": ["xvpn-protocols"], "/introduced": ["xvpn-protocols"], "/technical": ["xvpn-protocols"], "/availability": ["xvpn-protocols"], "/transparency": ["xvpn-protocols"], "/verification": ["xvpn-protocols"], "/maintenance": ["xvpn-protocols"]}
+}

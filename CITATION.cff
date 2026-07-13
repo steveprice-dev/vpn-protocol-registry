@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this registry, cite Steve Price and the version or dated snapshot you consulted."
+title: "VPN Protocol Registry"
+abstract: "An evidence-led dataset of VPN-provider-developed protocols, variants, transports, implementations, and adjacent technologies."
+type: dataset
+version: 0.1.0
+date-released: "2026-07-13"
+license: CC-BY-4.0
+authors:
+  - family-names: "Price"
+    given-names: "Steve"
+    alias: "steveprice-dev"
+    website: "https://github.com/steveprice-dev"
+repository-code: "https://github.com/steveprice-dev/vpn-protocol-registry"
+url: "https://github.com/steveprice-dev/vpn-protocol-registry/releases/tag/v0.1.0"
+keywords:
+  - VPN
+  - protocols
+  - cybersecurity
+  - audits
+  - open source
+  - censorship circumvention

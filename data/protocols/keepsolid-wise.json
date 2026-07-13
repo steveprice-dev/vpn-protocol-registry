@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "keepsolid-wise",
+  "name": "KeepSolid Wise",
+  "provider_id": "keepsolid",
+  "deployments": ["VPN Unlimited"],
+  "scope": "core",
+  "kind": "branded_protocol_variant",
+  "introduced": {"value": null, "precision": "unknown", "notes": "No reliable introduction date was established from the current official page."},
+  "status": "active",
+  "purposes": ["restricted_networks", "censorship_circumvention"],
+  "technical": {
+    "base_protocols": ["OpenVPN"],
+    "transports": ["TCP 443", "UDP"],
+    "obfuscation": "primary_purpose",
+    "cryptography_summary": "Uses OpenVPN as its base and adds provider-specific traffic masking; the modifications are not publicly specified in enough detail for independent implementation.",
+    "post_quantum": {"status": "none_documented", "mechanism": null, "claim_status": "vendor_claim"},
+    "design_notes": ["The provider positions Wise for networks that block or throttle ordinary VPN traffic.", "TCP 443 mode is intended to blend with common HTTPS transport usage."]
+  },
+  "availability": {"platforms": ["unknown"], "rollout": "general", "external_use": "provider_exclusive", "notes": ["The official protocol page confirms product availability but the baseline did not encode a platform matrix without stronger platform-specific evidence."]},
+  "transparency": {"source_status": "base_only", "specification_status": "partial_description", "repositories": [], "notes": ["OpenVPN is public; KeepSolid's masking changes and production integration are not."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["No dedicated public KeepSolid Wise protocol assessment was located."]},
+  "maintenance": {"status": "quietly_maintained", "latest_material_update": null, "last_verified": "2026-07-13", "next_review_due": "2026-10-13", "basis": "Current VPN Unlimited protocol documentation still presents Wise as available."},
+  "summary": "VPN Unlimited's closed OpenVPN variant with provider-specific traffic masking and TCP 443 operation for restrictive networks.",
+  "caveats": ["The provider-specific layer is not open merely because OpenVPN is open.", "Current platform coverage needs a stronger first-party platform matrix in a later review."],
+  "evidence": {"/name": ["keepsolid-wise"], "/introduced": ["keepsolid-wise"], "/technical": ["keepsolid-wise"], "/availability": ["keepsolid-wise"], "/transparency": ["keepsolid-wise"], "/verification": ["keepsolid-wise"], "/maintenance": ["keepsolid-wise"]}
+}
