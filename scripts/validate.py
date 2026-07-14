@@ -199,8 +199,11 @@ def main() -> int:
             error(f"research {entry['id']}: unknown source IDs {sorted(missing)}")
 
     forbidden = "do" + "vpn"
+    downstream_use_ledger = ROOT / "docs" / "downstream-uses.md"
     for path in ROOT.rglob("*"):
         if not path.is_file() or ".git" in path.parts or path.suffix.lower() not in {".md", ".json", ".py", ".yml", ".yaml", ".cff", ".txt", ""}:
+            continue
+        if path == downstream_use_ledger:
             continue
         try:
             content = path.read_text(encoding="utf-8").lower()

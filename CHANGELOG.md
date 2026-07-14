@@ -2,6 +2,11 @@
 
 All material dataset and methodology changes are recorded here.
 
+## Unreleased
+
+- Added a neutral downstream-use ledger for versioned citations and substantive
+  reuse without treating those publications as registry evidence.
+
 ## 0.1.0 - 2026-07-13
 
 - Established the neutral registry, evidence model, schemas, and maintenance

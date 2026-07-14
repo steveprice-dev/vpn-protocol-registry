@@ -139,3 +139,7 @@ Data and original prose are licensed under CC BY 4.0. Scripts are licensed
 under MIT. Third-party sources retain their own rights and are linked, not
 republished. Machine-readable citation metadata is provided in
 [CITATION.cff](CITATION.cff).
+
+Published work that substantively cites or reuses the registry is recorded in
+[docs/downstream-uses.md](docs/downstream-uses.md). This separate ledger is not
+an evidence source and does not imply endorsement.
