@@ -131,7 +131,8 @@ source and identify the exact affected field; see [CONTRIBUTING.md](CONTRIBUTING
 ## Authorship, reuse, and citation
 
 The registry is authored and maintained by **Steve Price**
-([`steveprice-dev`](https://github.com/steveprice-dev)). When using the data or
+([ORCID](https://orcid.org/0009-0009-6603-6878),
+[`steveprice-dev`](https://github.com/steveprice-dev)). When using the data or
 methodology in reporting or research, credit Steve Price and cite the exact
 release or dated snapshot consulted.
 

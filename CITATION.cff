@@ -10,6 +10,7 @@ authors:
   - family-names: "Price"
     given-names: "Steve"
     alias: "steveprice-dev"
+    orcid: "https://orcid.org/0009-0009-6603-6878"
     website: "https://github.com/steveprice-dev"
 repository-code: "https://github.com/steveprice-dev/vpn-protocol-registry"
 url: "https://github.com/steveprice-dev/vpn-protocol-registry/releases/tag/v0.1.0"

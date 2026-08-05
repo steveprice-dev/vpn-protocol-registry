@@ -6,6 +6,8 @@ All material dataset and methodology changes are recorded here.
 
 - Added a neutral downstream-use ledger for versioned citations and substantive
   reuse without treating those publications as registry evidence.
+- Added Steve Price's ORCID iD to the machine-readable citation metadata.
+- Added a version-specific metadata crosswalk for repository deposits of v0.1.0.
 
 ## 0.1.0 - 2026-07-13
 
