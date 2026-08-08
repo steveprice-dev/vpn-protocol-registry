@@ -27,7 +27,7 @@ publisher's canonical URL and link the immutable registry release or snapshot.
 
 | Publication | Publisher | Author | Published | Registry basis | Relationship | Last checked |
 |---|---|---|---|---|---|---|
-| [VPN Protocol Comparison: Which Should You Use?](https://dovpn.com/vpn-protocol-comparison/) | DoVPN | Steve Price | 2026-07-13 | [v0.1.0](https://github.com/steveprice-dev/vpn-protocol-registry/releases/tag/v0.1.0), 20 core records | Derived analysis and data reuse; the article cites the versioned release and turns registry classifications, evidence fields, and summary statistics into a reader-facing comparison. | 2026-07-14 |
+| [VPN Protocol Comparison: Which Should You Use?](https://dovpn.com/research/vpn-protocol-comparison/) | DoVPN | Steve Price | 2026-07-13 | [v0.1.0](https://github.com/steveprice-dev/vpn-protocol-registry/releases/tag/v0.1.0), 20 core records | Derived analysis and data reuse; the article cites the versioned release and turns registry classifications, evidence fields, and summary statistics into a reader-facing comparison. | 2026-08-08 |
 
 ## Maintenance
 
