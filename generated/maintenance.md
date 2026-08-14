@@ -5,6 +5,7 @@
 | ID | Name | Scope | State | Next review | Last verified | Basis |
 | --- | --- | --- | --- | --- | --- | --- |
 | surfshark-dausos | Dausos | core | beta | 2026-08-13 | 2026-07-13 | Launch, support, test methodology, technical update, latest beta update, and public Cure53 summary were checked. |
+| proton-protun | Proton Protocols (ProTUN) | adjacent | beta | 2026-09-28 | 2026-08-14 | Announcement, technical architecture, platform support, public source, release tags, dependency metadata, and a clean library build check were reviewed. |
 | adguard-trusttunnel | TrustTunnel | core | active | 2026-10-13 | 2026-07-13 | Current public repository and launch documentation were checked. |
 | amnezia-amneziawg | AmneziaWG | core | active | 2026-10-13 | 2026-07-13 | AmneziaWG 2.0 announcement, documentation, repositories, and related audit were checked. |
 | astrill-openweb | OpenWeb | core | quietly maintained | 2026-10-13 | 2026-07-13 | The current Astrill protocol documentation still presents OpenWeb as available. |
@@ -20,7 +21,7 @@
 | nordvpn-nordlynx | NordLynx | core | active | 2026-10-13 | 2026-07-13 | Current NordVPN protocol overview, post-quantum rollout statement, and WireGuard materials were checked. |
 | nordvpn-nordwhisper | NordWhisper | core | active | 2026-10-13 | 2026-07-13 | Launch announcement and current NordVPN protocol overview were checked. |
 | privatevpn-stealthvpn | StealthVPN | core | quietly maintained | 2026-10-13 | 2026-07-13 | The current official configuration manual was checked. |
-| proton-stealth | Stealth | core | active | 2026-10-13 | 2026-07-13 | Launch article, current protocol documentation, and current open-source overview were checked. |
+| proton-stealth | Stealth | core | active | 2026-10-13 | 2026-08-14 | Launch material, current protocol support, the ProTUN technical description, and public source were checked. |
 | tunnelbear-ghostbear | GhostBear | core | quietly maintained | 2026-10-13 | 2026-07-13 | Current support material and the latest normalized public TunnelBear assessment were checked. |
 | vyprvpn-chameleon | Chameleon | core | active | 2026-10-13 | 2026-07-13 | Current official Chameleon documentation was checked. |
 | windscribe-stealth | Stealth | core | quietly maintained | 2026-10-13 | 2026-07-13 | Current Windscribe handbook documentation was checked. |

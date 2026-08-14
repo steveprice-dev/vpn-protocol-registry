@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-07-13",
+  "as_of": "2026-08-14",
   "entries": [
     {
       "id": "adguard-trusttunnel",
@@ -146,13 +146,32 @@
       "source_ids": ["privatevpn-stealth"]
     },
     {
+      "id": "proton-protun",
+      "name": "Proton Protocols (ProTUN)",
+      "disposition": "included_adjacent",
+      "record_id": "proton-protun",
+      "reason": "Shared Rust client implementation and operating-system wrapper for WireGuard, not a new wire protocol.",
+      "last_reviewed": "2026-08-14",
+      "source_ids": [
+        "proton-protocols-launch-2026",
+        "proton-protun-technical-2026",
+        "proton-protun-github",
+        "proton-protun-v2-2-1"
+      ]
+    },
+    {
       "id": "proton-stealth",
       "name": "Stealth",
       "disposition": "included",
       "record_id": "proton-stealth",
       "reason": "Named WireGuard-over-obfuscated-TLS provider variant.",
-      "last_reviewed": "2026-07-13",
-      "source_ids": ["proton-stealth-2022", "proton-protocols"]
+      "last_reviewed": "2026-08-14",
+      "source_ids": [
+        "proton-stealth-2022",
+        "proton-protocols",
+        "proton-protocol-support-2026",
+        "proton-protun-technical-2026"
+      ]
     },
     {
       "id": "purevpn-quantum-keys",

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-07-13",
+  "as_of": "2026-08-14",
   "providers": [
     {
       "id": "adguard",
@@ -95,7 +95,13 @@
       "organization": "Proton AG",
       "brands": ["Proton VPN"],
       "website": "https://protonvpn.com/",
-      "source_ids": ["proton-stealth-2022", "proton-open-source-2025"]
+      "source_ids": [
+        "proton-stealth-2022",
+        "proton-open-source-2025",
+        "proton-protocols-launch-2026",
+        "proton-protun-technical-2026",
+        "proton-protun-github"
+      ]
     },
     {
       "id": "purevpn",

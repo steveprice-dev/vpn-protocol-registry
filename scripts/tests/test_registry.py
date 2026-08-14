@@ -20,9 +20,9 @@ class RegistryTests(unittest.TestCase):
 
     def test_expected_baseline_shape(self):
         stats = compute_statistics(self.records)
-        self.assertEqual(stats["totals"]["all_records"], 24)
+        self.assertEqual(stats["totals"]["all_records"], 25)
         self.assertEqual(stats["totals"]["core_records"], 20)
-        self.assertEqual(stats["totals"]["adjacent_records"], 4)
+        self.assertEqual(stats["totals"]["adjacent_records"], 5)
         self.assertEqual(stats["totals"]["providers"], 18)
 
     def test_adjacent_records_are_not_tunnel_protocols(self):

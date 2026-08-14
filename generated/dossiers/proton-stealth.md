@@ -6,10 +6,10 @@
 - Provider: Proton VPN
 - Scope / kind: `core` / `branded_protocol_variant`
 - Status: `active`
-- Last verified: 2026-07-13
+- Last verified: 2026-08-14
 - Next review: 2026-10-13
 
-Proton VPN's WireGuard-over-obfuscated-TLS mode for restrictive networks, with public client code but no standalone public server or formal specification.
+Proton VPN's WireGuard-over-obfuscated-TLS mode for restrictive networks, now also available in the Linux GUI through the beta ProTUN client architecture.
 
 ## Technical profile
 
@@ -22,7 +22,7 @@ Proton VPN's WireGuard-over-obfuscated-TLS mode for restrictive networks, with p
 ## Availability and transparency
 
 - Deployments: Proton VPN
-- Platforms: windows, macos, android, ios
+- Platforms: windows, macos, linux, android, ios
 - Rollout: general
 - External use: provider exclusive
 - Source status: partial
@@ -32,17 +32,22 @@ Proton VPN's WireGuard-over-obfuscated-TLS mode for restrictive networks, with p
 
 Audit status: `no_public_protocol_audit_found`
 
-Public application audits do not substitute for a dedicated Stealth protocol assessment; no such report was located.
+Public application audits do not substitute for a dedicated Stealth protocol assessment; no public dedicated report was located in the provider, repository, auditor, and technical-coverage search completed 2026-08-14.
 
 ## Caveats
 
-- The source-status classification is partial, not full.
-- No public dedicated protocol audit was found; application-level audits should be described separately.
+- The source-status classification remains partial because the full Stealth system and formal protocol specification are not public.
+- Linux availability depends on enabling Proton Protocols beta.
+- No public dedicated protocol audit was located; application-level audits should be described separately.
 
 ## Sources
 
 - `proton-open-source-2025` — [All Proton VPN apps are open source and audited](https://protonvpn.com/blog/open-source) (Proton VPN, accessed 2026-07-13)
+- `proton-protocol-support-2026` — [Change your VPN protocol](https://protonvpn.com/support/how-to-change-vpn-protocols) (Proton VPN, accessed 2026-08-14)
 - `proton-protocols` — [Which VPN protocol is the best?](https://protonvpn.com/blog/whats-the-best-vpn-protocol) (Proton VPN, accessed 2026-07-13)
+- `proton-protocols-launch-2026` — [Introducing Proton protocols: a new VPN protocol codebase for faster, more reliable apps](https://protonvpn.com/blog/introducing-proton-protocols) (Proton VPN, accessed 2026-08-14)
+- `proton-protun-github` — [Proton VPN Core Libraries source repository](https://github.com/ProtonVPN/protun) (Proton VPN, accessed 2026-08-14)
+- `proton-protun-technical-2026` — [How and why we built Proton protocols: a new VPN client engine](https://protonvpn.com/blog/protun-technical) (Proton VPN, accessed 2026-08-14)
 - `proton-stealth-2022` — [Defeat censorship with Stealth, our new VPN protocol](https://protonvpn.com/blog/stealth-vpn-protocol) (Proton VPN, accessed 2026-07-13)
 - `wireguard-protocol` — [WireGuard protocol and cryptography](https://www.wireguard.com/protocol/) (WireGuard project, accessed 2026-07-13)
 
@@ -50,10 +55,10 @@ Public application audits do not substitute for a dedicated Stealth protocol ass
 
 | Field | Source IDs |
 | --- | --- |
-| /availability | proton-protocols |
+| /availability | proton-protocol-support-2026, proton-protocols-launch-2026 |
 | /introduced | proton-stealth-2022 |
-| /maintenance | proton-protocols, proton-open-source-2025 |
+| /maintenance | proton-protocol-support-2026, proton-protun-github, proton-protun-technical-2026 |
 | /name | proton-stealth-2022 |
-| /technical | proton-stealth-2022, proton-protocols, wireguard-protocol |
-| /transparency | proton-open-source-2025 |
-| /verification | proton-open-source-2025, proton-protocols |
+| /technical | proton-stealth-2022, proton-protocols, proton-protun-technical-2026, wireguard-protocol |
+| /transparency | proton-open-source-2025, proton-protun-github |
+| /verification | proton-open-source-2025, proton-protun-technical-2026 |

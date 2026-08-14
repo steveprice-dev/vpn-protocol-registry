@@ -20,6 +20,7 @@
 | [nordvpn-nordlynx](dossiers/nordvpn-nordlynx.md) | NordLynx | NordVPN | core | branded protocol variant | active | base only | no public protocol audit found | optional | 2026-10-13 |
 | [nordvpn-nordwhisper](dossiers/nordvpn-nordwhisper.md) | NordWhisper | NordVPN | core | tunnel protocol | active | closed | no public protocol audit found | none documented | 2026-10-13 |
 | [privatevpn-stealthvpn](dossiers/privatevpn-stealthvpn.md) | StealthVPN | PrivateVPN | core | branded protocol stack | active | base only | no public protocol audit found | none documented | 2026-10-13 |
+| [proton-protun](dossiers/proton-protun.md) | Proton Protocols (ProTUN) | Proton VPN | adjacent | protocol implementation | beta | full | no public protocol audit found | none documented | 2026-09-28 |
 | [proton-stealth](dossiers/proton-stealth.md) | Stealth | Proton VPN | core | branded protocol variant | active | partial | no public protocol audit found | none documented | 2026-10-13 |
 | [purevpn-quantum-keys](dossiers/purevpn-quantum-keys.md) | Quantum-resistant encryption keys | PureVPN | adjacent | cryptographic extension | active | closed | not applicable | claimed | 2027-01-09 |
 | [surfshark-dausos](dossiers/surfshark-dausos.md) | Dausos | Surfshark | core | tunnel protocol | beta | closed | published dedicated | production | 2026-08-13 |

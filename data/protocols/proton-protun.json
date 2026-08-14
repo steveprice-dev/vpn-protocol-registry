@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/protocol.schema.json",
+  "id": "proton-protun",
+  "name": "Proton Protocols (ProTUN)",
+  "provider_id": "proton",
+  "deployments": ["Proton VPN beta apps", "Public ProTUN library"],
+  "scope": "adjacent",
+  "kind": "protocol_implementation",
+  "introduced": {"value": "2026-08-12", "precision": "day", "notes": "Public announcement and technical-explainer date; public source releases predate the announcement."},
+  "status": "beta",
+  "purposes": ["implementation_safety", "general_performance", "mobile_efficiency", "restricted_networks", "censorship_circumvention", "transport_reliability"],
+  "technical": {
+    "base_protocols": ["WireGuard"],
+    "transports": ["UDP", "TCP", "Stealth transport"],
+    "obfuscation": "optional",
+    "cryptography_summary": "libpvpnclient is Proton's Rust implementation of WireGuard, with cryptographic code forked from Cloudflare BoringTun; ProTUN wraps the shared core for supported operating systems and does not define a new wire protocol.",
+    "post_quantum": {"status": "none_documented", "mechanism": null, "claim_status": "documented_fact"},
+    "design_notes": ["ProTUN is the operating-system wrapper around the platform-independent libpvpnclient core.", "LocalAgent supplies the certificate-authentication control channel.", "The planned muon API-connectivity layer is phase-two work and is not counted as a shipped VPN tunnel feature.", "Proton describes future post-quantum work as groundwork; no implemented mechanism is documented in this release."]
+  },
+  "availability": {"platforms": ["windows", "linux", "android", "ios"], "rollout": "beta", "external_use": "open_implementation", "notes": ["Beta app rollout is documented for Windows, Android, iOS and iPadOS, and the Linux GUI app.", "macOS is not listed in the current beta rollout."]},
+  "transparency": {"source_status": "full", "specification_status": "technical_overview", "repositories": [{"url": "https://github.com/ProtonVPN/protun", "license": "GPL-3.0", "scope": "ProTUN operating-system wrapper and public release tags"}, {"url": "https://rust-registry.proton.me/index/", "license": "No license metadata declared in the pvpnclient package manifest", "scope": "Public Rust package registry providing the libpvpnclient source dependency"}], "notes": ["The v2.2.1 library resolves and passes cargo check from public sources, but the tag has no Cargo.lock and compatible dependency versions can move.", "The v2.2.1 release line is not an ancestor of the default branch, so the tag is the relevant source reference.", "Public source availability does not establish server implementation transparency or independent security review."]},
+  "verification": {"audit_status": "no_public_protocol_audit_found", "audit_ids": [], "notes": ["No public dedicated ProTUN or libpvpnclient assessment was located in the provider, repository, auditor, and technical-coverage search completed 2026-08-14. Earlier Proton application audits predate this implementation."]},
+  "maintenance": {"status": "beta", "latest_material_update": "2026-08-12", "last_verified": "2026-08-14", "next_review_due": "2026-09-28", "basis": "Announcement, technical architecture, platform support, public source, release tags, dependency metadata, and a clean library build check were reviewed."},
+  "summary": "Proton's beta shared Rust WireGuard client implementation and operating-system wrapper, tracked separately from the WireGuard protocol and Proton Stealth transport.",
+  "caveats": ["Performance, stability, battery, and censorship benefits are vendor goals without published comparative benchmarks in the launch material.", "Rust reduces some memory-safety risks but does not by itself prove implementation security.", "Post-quantum support is planned groundwork, not a documented mechanism in the current release.", "The pvpnclient package does not declare license or repository metadata, and the release does not include a dependency lockfile.", "No public dedicated implementation audit was located."],
+  "evidence": {"/name": ["proton-protun-technical-2026"], "/introduced": ["proton-protocols-launch-2026", "proton-protun-v2-2-1"], "/technical": ["proton-protun-technical-2026", "proton-protun-github", "wireguard-protocol"], "/availability": ["proton-protocols-launch-2026", "proton-protocol-support-2026"], "/transparency": ["proton-protun-github", "proton-protun-v2-2-1"], "/verification": ["proton-open-source-2025", "proton-protun-technical-2026"], "/maintenance": ["proton-protun-technical-2026", "proton-protun-v2-2-1"]}
+}

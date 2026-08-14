@@ -12,8 +12,8 @@ meaningful.
 
 ## Current release
 
-- Dataset date: **2026-07-13**
-- Records: **24** across core and adjacent scopes
+- Dataset date: **2026-08-14**
+- Records: **25** across core and adjacent scopes
 - Canonical format: one JSON file per technology
 - Human-readable outputs: generated Markdown dossiers and comparison tables
 - Machine-readable outputs: JSON and CSV
@@ -111,7 +111,7 @@ Useful maintenance commands:
 make build
 make review
 python3 scripts/check_sources.py --json > source-health.json
-python3 scripts/snapshot.py 2026-07-13
+python3 scripts/snapshot.py 2026-08-14
 ```
 
 Filtering and counting rules are documented in

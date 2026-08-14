@@ -41,7 +41,12 @@
 | praetorian-lightway-2024 | Praetorian | audit report | 2024-12-20 | 2026-07-13 | [ExpressVPN Lightway Security Assessment and Retest](https://www.expressvpn.com/wp-ws-cache/uploads-expressvpn/2025/02/Praetorian-ExpressVPN-ExpressVPN-Lightway-Security-Assessment-Retest-Final-Version.pdf) |
 | privatevpn-stealth | PrivateVPN | official support | unknown | 2026-07-13 | [Manual StealthVPN setup guide for Windows](https://help.privatevpn.com/en/articles/302283-manual-stealthvpn-setup-guide-for-windows) |
 | proton-open-source-2025 | Proton VPN | official announcement | 2020-01-21 | 2026-07-13 | [All Proton VPN apps are open source and audited](https://protonvpn.com/blog/open-source) |
+| proton-protocol-support-2026 | Proton VPN | official support | unknown | 2026-08-14 | [Change your VPN protocol](https://protonvpn.com/support/how-to-change-vpn-protocols) |
 | proton-protocols | Proton VPN | official technical | 2022-03-22 | 2026-07-13 | [Which VPN protocol is the best?](https://protonvpn.com/blog/whats-the-best-vpn-protocol) |
+| proton-protocols-launch-2026 | Proton VPN | official announcement | 2026-08-12 | 2026-08-14 | [Introducing Proton protocols: a new VPN protocol codebase for faster, more reliable apps](https://protonvpn.com/blog/introducing-proton-protocols) |
+| proton-protun-github | Proton VPN | source repository | unknown | 2026-08-14 | [Proton VPN Core Libraries source repository](https://github.com/ProtonVPN/protun) |
+| proton-protun-technical-2026 | Proton VPN | official technical | 2026-08-12 | 2026-08-14 | [How and why we built Proton protocols: a new VPN client engine](https://protonvpn.com/blog/protun-technical) |
+| proton-protun-v2-2-1 | Proton VPN | source release | 2026-08-07 | 2026-08-14 | [ProTUN 2.2.1 release](https://github.com/ProtonVPN/protun/releases/tag/v2.2.1) |
 | proton-stealth-2022 | Proton VPN | official technical | 2022-10-06 | 2026-07-13 | [Defeat censorship with Stealth, our new VPN protocol](https://protonvpn.com/blog/stealth-vpn-protocol) |
 | purevpn-pq | PureVPN | official technical | unknown | 2026-07-13 | [Quantum-resistant encryption](https://www.purevpn.com/features/quantum-resistant-encryption) |
 | rfc9298 | IETF | standard | 2022-08-01 | 2026-07-13 | [RFC 9298: Proxying UDP in HTTP](https://www.rfc-editor.org/rfc/rfc9298) |

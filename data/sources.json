@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-07-13",
+  "as_of": "2026-08-14",
   "sources": [
     {
       "id": "adguard-protocol",
@@ -409,6 +409,17 @@
       "notes": "Updated in December 2025; applies to client apps, not a standalone public Stealth specification or server."
     },
     {
+      "id": "proton-protocol-support-2026",
+      "title": "Change your VPN protocol",
+      "publisher": "Proton VPN",
+      "url": "https://protonvpn.com/support/how-to-change-vpn-protocols",
+      "type": "official_support",
+      "primary": true,
+      "publication_date": null,
+      "accessed_on": "2026-08-14",
+      "notes": "Current platform matrix and beta controls for Proton Protocols; confirms Linux Stealth depends on the beta architecture and does not list macOS in the beta rollout."
+    },
+    {
       "id": "proton-protocols",
       "title": "Which VPN protocol is the best?",
       "publisher": "Proton VPN",
@@ -418,6 +429,50 @@
       "publication_date": "2022-03-22",
       "accessed_on": "2026-07-13",
       "notes": "Describes Stealth as WireGuard tunneled over TLS and lists platform support."
+    },
+    {
+      "id": "proton-protocols-launch-2026",
+      "title": "Introducing Proton protocols: a new VPN protocol codebase for faster, more reliable apps",
+      "publisher": "Proton VPN",
+      "url": "https://protonvpn.com/blog/introducing-proton-protocols",
+      "type": "official_announcement",
+      "primary": true,
+      "publication_date": "2026-08-12",
+      "accessed_on": "2026-08-14",
+      "notes": "Launches the client-side architecture in beta on Windows, Android, iOS and iPadOS, and the Linux GUI app; performance, reliability, censorship, battery, and future post-quantum statements remain vendor claims or plans."
+    },
+    {
+      "id": "proton-protun-github",
+      "title": "Proton VPN Core Libraries source repository",
+      "publisher": "Proton VPN",
+      "url": "https://github.com/ProtonVPN/protun",
+      "type": "source_repository",
+      "primary": true,
+      "publication_date": null,
+      "accessed_on": "2026-08-14",
+      "notes": "Public GPL-3.0 ProTUN wrapper repository. Release tag v2.2.1 resolves the pvpnclient dependency through Proton's public Rust registry; the package source is downloadable but does not declare license or repository metadata."
+    },
+    {
+      "id": "proton-protun-technical-2026",
+      "title": "How and why we built Proton protocols: a new VPN client engine",
+      "publisher": "Proton VPN",
+      "url": "https://protonvpn.com/blog/protun-technical",
+      "type": "official_technical",
+      "primary": true,
+      "publication_date": "2026-08-12",
+      "accessed_on": "2026-08-14",
+      "notes": "Defines libpvpnclient as a Rust WireGuard implementation, ProTUN as its operating-system wrapper, LocalAgent as a certificate-authentication control channel, and muon as planned phase-two API connectivity work."
+    },
+    {
+      "id": "proton-protun-v2-2-1",
+      "title": "ProTUN 2.2.1 release",
+      "publisher": "Proton VPN",
+      "url": "https://github.com/ProtonVPN/protun/releases/tag/v2.2.1",
+      "type": "source_release",
+      "primary": true,
+      "publication_date": "2026-08-07",
+      "accessed_on": "2026-08-14",
+      "notes": "Latest public tagged release at verification time. The tag has no Cargo.lock and is not an ancestor of the repository's default branch, so default-branch history alone does not reproduce this release line."
     },
     {
       "id": "proton-stealth-2022",

@@ -2,11 +2,11 @@
 
 # Registry statistics
 
-Baseline date: **2026-07-13**
+Baseline date: **2026-08-14**
 
 Core-only for headline protocol statistics; adjacent technologies are reported separately.
 
-- 24 total records: 20 core and 4 adjacent
+- 25 total records: 20 core and 5 adjacent
 - 18 provider organizations
 - 3 core records (15.0%) with a published dedicated audit
 - 6 core records (30.0%) with full or partial public source
@@ -95,7 +95,7 @@ Core-only for headline protocol statistics; adjacent technologies are reported s
 | --- | --- |
 | android | 16 |
 | ios | 14 |
-| linux | 11 |
+| linux | 12 |
 | macos | 16 |
 | router | 6 |
 | server | 2 |
@@ -107,7 +107,7 @@ Core-only for headline protocol statistics; adjacent technologies are reported s
 | Value | Count |
 | --- | --- |
 | active | 15 |
-| beta | 1 |
+| beta | 2 |
 | quietly_maintained | 7 |
 | unclear | 1 |
 
@@ -115,9 +115,9 @@ Core-only for headline protocol statistics; adjacent technologies are reported s
 
 | Value | Count |
 | --- | --- |
-| overdue | 0 |
+| overdue | 1 |
 | due_within_30_days | 0 |
-| due_within_90_days | 1 |
+| due_within_90_days | 22 |
 
 ## Interpretation limits
 
