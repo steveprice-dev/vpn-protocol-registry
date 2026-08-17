@@ -16,6 +16,8 @@ repositories. It does not change or replace the archived v0.1.0 files.
 | Affiliation | None; independent researcher |
 | Language | English |
 | License | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+| Version DOI | https://doi.org/10.5281/zenodo.21978759 |
+| Concept DOI | https://doi.org/10.5281/zenodo.21813596 |
 | Source release | https://github.com/steveprice-dev/vpn-protocol-registry/releases/tag/v0.2.0 |
 | Source repository | https://github.com/steveprice-dev/vpn-protocol-registry |
 
@@ -47,7 +49,12 @@ contents or names:
 | `methodology.md` | Research, normalization, verification, and counting methodology |
 | `CHANGELOG.md` | Release history |
 
-Use version `0.2.0`, publication date `2026-08-14`, Steve Price's ORCID, and
-the CC BY 4.0 license in Zenodo or another repository. Reserve a version DOI
-before publication if it must appear in the release metadata. Keep the v0.1.0
-deposit and DOI intact as a separate immutable version.
+## Published deposit
+
+Zenodo published this release on 17 August 2026 as version-specific record
+[`10.5281/zenodo.21978759`](https://doi.org/10.5281/zenodo.21978759). The
+concept DOI [`10.5281/zenodo.21813596`](https://doi.org/10.5281/zenodo.21813596)
+represents all registry versions and resolves to the latest one. The record
+uses version `0.2.0`, publication date `2026-08-14`, Steve Price's ORCID, and
+the CC BY 4.0 license. Keep the v0.1.0 deposit and DOI intact as a separate
+immutable version.

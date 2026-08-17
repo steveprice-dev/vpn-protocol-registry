@@ -14,6 +14,7 @@ authors:
     website: "https://github.com/steveprice-dev"
 repository-code: "https://github.com/steveprice-dev/vpn-protocol-registry"
 url: "https://github.com/steveprice-dev/vpn-protocol-registry/releases/tag/v0.2.0"
+doi: "10.5281/zenodo.21978759"
 keywords:
   - VPN
   - protocols
