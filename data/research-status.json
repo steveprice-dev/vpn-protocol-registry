@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-08-14",
+  "as_of": "2026-12-18",
   "entries": [
     {
       "id": "adguard-trusttunnel",
@@ -187,9 +187,9 @@
       "name": "Dausos",
       "disposition": "included",
       "record_id": "surfshark-dausos",
-      "reason": "Distinct proprietary tunnel protocol in public beta with a dedicated audit summary.",
-      "last_reviewed": "2026-07-13",
-      "source_ids": ["surf-dausos-launch-2026", "surf-dausos-audit-2026"]
+      "reason": "Distinct open tunnel protocol with public client and server implementations and a dedicated audit summary.",
+      "last_reviewed": "2026-12-18",
+      "source_ids": ["surf-dausos-launch-2026", "surf-dausos-audit-2026", "surf-dausos-github", "surf-dausos-open-2026"]
     },
     {
       "id": "tunnelbear-ghostbear",

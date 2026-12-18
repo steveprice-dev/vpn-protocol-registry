@@ -6,27 +6,27 @@
 - Provider: Surfshark
 - Scope / kind: `core` / `tunnel_protocol`
 - Status: `beta`
-- Last verified: 2026-07-13
-- Next review: 2026-08-13
+- Last verified: 2026-12-18
+- Next review: 2027-01-18
 
-Surfshark's closed post-quantum-oriented tunnel protocol, launched as a limited macOS beta in 2026 with a public Cure53 management summary.
+Surfshark publishes the Dausos specification, threat model and client and server code. Its desktop apps list Dausos as a beta protocol.
 
 ## Technical profile
 
 - Base: Custom Dausos tunnel, TLS 1.3-derived handshake
 - Transport: HTTPS over TLS 1.3 control channel, UDP data channel
-- Obfuscation: built in
-- Cryptography: Surfshark documents hybrid ML-KEM plus classical key agreement, ML-DSA authentication added after audit, and AEGIS-256X2 authenticated encryption.
-- Post-quantum: production; Hybrid ML-KEM key establishment with ML-DSA authentication in the current beta
+- Obfuscation: none documented
+- Cryptography: The specification documents hybrid ML-KEM-1024 and X25519 tunnel key exchange and ML-DSA-87 server authentication. Surfshark describes AES-256 on Windows and AEGIS-256X2 on macOS.
+- Post-quantum: production; Hybrid ML-KEM-1024 and X25519 with ML-DSA-87 authentication
 
 ## Availability and transparency
 
-- Deployments: Surfshark VPN beta
-- Platforms: macos
+- Deployments: Surfshark VPN beta, Dausos reference implementation
+- Platforms: macos, windows, linux
 - Rollout: beta
-- External use: provider exclusive
-- Source status: closed
-- Specification: technical overview
+- External use: open implementation
+- Source status: full
+- Specification: public
 
 ## Verification
 
@@ -40,28 +40,33 @@ Cure53 reported ten findings: eight in scope at Medium or lower and two more sev
 
 ## Caveats
 
-- Beta status and platform coverage can change quickly.
-- The public audit document is only a management summary and omits detailed tickets and the exact severity distribution.
-- A formal public specification and threat model were not available at verification time.
+- Linux support refers to the separate command-line client.
+- The protocol does not hide VPN use or promise resistance to blocking.
+- Cure53 published a management summary in March, before the first public code release. It does not identify a reviewed commit.
 
 ## Sources
 
-- `nist-fips203` — [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard](https://csrc.nist.gov/pubs/fips/203/final) (NIST, accessed 2026-07-13)
-- `surf-dausos-audit-2026` — [Cure53 Security Assessment of Surfshark VPN Architecture and Crypto](https://surfshark.com/media/NOR-29-summary.pdf) (Cure53, accessed 2026-07-13)
+- `surf-dausos-audit-2026` — [Cure53 Security Assessment of Surfshark VPN Architecture and Crypto](https://surfshark.com/media/NOR-29-summary.pdf) (Cure53, accessed 2026-12-18)
+- `surf-dausos-cli` — [Dausos cli](https://github.com/surfshark/dausos-cli) (Surfshark, accessed 2026-12-18)
+- `surf-dausos-client` — [Dausos client](https://github.com/surfshark/dausos-client) (Surfshark, accessed 2026-12-18)
+- `surf-dausos-github` — [Dausos specification and repository index](https://github.com/surfshark/dausos) (Surfshark, accessed 2026-12-18)
 - `surf-dausos-launch-2026` — [Introducing Dausos](https://surfshark.com/blog/surfshark-launches-a-vpn-protocol) (Surfshark, accessed 2026-07-13)
-- `surf-dausos-support-2026` — [What is Dausos and how do I enable it?](https://support.surfshark.com/hc/en-us/articles/34333469217682-What-is-Dausos-the-new-VPN-protocol-and-how-do-I-enable-it) (Surfshark, accessed 2026-07-13)
-- `surf-dausos-tech-2026` — [Dausos protocol technical overview](https://surfshark.com/media/Dausos_protocol_technical_overview.pdf) (Surfshark, accessed 2026-07-13)
-- `surf-dausos-test-2026` — [Surfshark fixes broken post-quantum VPN protocol after testing](https://www.techradar.com/vpn/vpn-services/surfshark-fixes-broken-post-quantum-vpn-protocol-after-techradar-investigation) (TechRadar, accessed 2026-07-13)
+- `surf-dausos-open-2026` — [Dausos is now open source](https://surfshark.com/blog/open-source-dausos) (Surfshark, accessed 2026-12-18)
+- `surf-dausos-server` — [Dausos server](https://github.com/surfshark/dausos-server) (Surfshark, accessed 2026-12-18)
+- `surf-dausos-support-2026` — [How to enable Dausos on macOS](https://support.surfshark.com/hc/en-us/articles/34333469217682-What-is-Dausos-the-new-VPN-protocol-and-how-do-I-enable-it-on-macOS) (Surfshark, accessed 2026-12-18)
+- `surf-dausos-threat` — [Dausos threat model](https://github.com/surfshark/dausos/blob/main/THREAT-MODEL.md) (Surfshark, accessed 2026-12-18)
 - `surf-dausos-update-2026` — [Dausos now connects more reliably on strict networks](https://surfshark.com/blog/dausos-connectivity-update) (Surfshark, accessed 2026-07-13)
+- `surf-dausos-windows` — [How to enable Dausos on Windows](https://support.surfshark.com/hc/en-us/articles/40578950822162-What-is-Dausos-the-new-VPN-protocol-and-how-do-I-enable-it-on-Windows) (Surfshark, accessed 2026-12-18)
+- `surf-dausos-windows-tech` — [Dausos on Windows](https://surfshark.com/blog/dausos-launched-on-windows) (Surfshark, accessed 2026-12-18)
 
 ## Evidence map
 
 | Field | Source IDs |
 | --- | --- |
-| /availability | surf-dausos-support-2026, surf-dausos-update-2026 |
+| /availability | surf-dausos-support-2026, surf-dausos-windows, surf-dausos-cli |
 | /introduced | surf-dausos-launch-2026 |
-| /maintenance | surf-dausos-update-2026, surf-dausos-test-2026 |
+| /maintenance | surf-dausos-open-2026, surf-dausos-windows, surf-dausos-support-2026 |
 | /name | surf-dausos-launch-2026 |
-| /technical | surf-dausos-tech-2026, surf-dausos-update-2026, surf-dausos-audit-2026, nist-fips203 |
-| /transparency | surf-dausos-audit-2026, surf-dausos-tech-2026 |
+| /technical | surf-dausos-github, surf-dausos-threat, surf-dausos-windows-tech, surf-dausos-update-2026 |
+| /transparency | surf-dausos-github, surf-dausos-client, surf-dausos-server, surf-dausos-open-2026 |
 | /verification | surf-dausos-audit-2026 |

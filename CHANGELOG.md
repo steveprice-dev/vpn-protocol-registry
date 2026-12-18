@@ -4,6 +4,16 @@ All material dataset and methodology changes are recorded here.
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-18
+
+- Reclassified Dausos as full public source with a published
+  specification, threat model and open implementation. Added Windows and
+  Linux (reference CLI) and both macOS app builds. The first public release
+  postdates Cure53's assessment. Corrected the obfuscation field while
+  retaining the documented managed-network connectivity purpose.
+- The core cohort is unchanged. Four records have full source and three
+  have partial source. Other technologies retain their earlier review dates.
+
 ## 0.2.0 - 2026-08-14
 
 - Added Proton Protocols (ProTUN) as an adjacent Rust WireGuard implementation,

@@ -12,7 +12,9 @@ meaningful.
 
 ## Current release
 
-- Dataset date: **2026-08-14**
+[VPN Protocol Registry v0.3.0](https://github.com/steveprice-dev/vpn-protocol-registry/releases/tag/v0.3.0)
+
+- Dataset date: **2026-12-18** (Dausos review only, see individual verification dates)
 - Records: **25** across core and adjacent scopes
 - Canonical format: one JSON file per technology
 - Human-readable outputs: generated Markdown dossiers and comparison tables
@@ -111,7 +113,7 @@ Useful maintenance commands:
 make build
 make review
 python3 scripts/check_sources.py --json > source-health.json
-python3 scripts/snapshot.py 2026-08-14
+python3 scripts/snapshot.py 2026-12-18
 ```
 
 Filtering and counting rules are documented in

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-08-14",
+  "as_of": "2026-12-18",
   "providers": [
     {
       "id": "adguard",
@@ -117,7 +117,7 @@
       "organization": "Surfshark B.V.",
       "brands": ["Surfshark"],
       "website": "https://surfshark.com/",
-      "source_ids": ["surf-dausos-launch-2026", "surf-dausos-support-2026"]
+      "source_ids": ["surf-dausos-launch-2026", "surf-dausos-support-2026", "surf-dausos-github"]
     },
     {
       "id": "tunnelbear",

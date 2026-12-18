@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-08-14",
+  "as_of": "2026-12-18",
   "sources": [
     {
       "id": "adguard-protocol",
@@ -515,8 +515,96 @@
       "type": "audit_report",
       "primary": true,
       "publication_date": "2026-03-30",
-      "accessed_on": "2026-07-13",
+      "accessed_on": "2026-12-18",
       "notes": "Two-page management summary; the detailed report is not public."
+    },
+    {
+      "id": "surf-dausos-open-2026",
+      "title": "Dausos is now open source",
+      "publisher": "Surfshark",
+      "url": "https://surfshark.com/blog/open-source-dausos",
+      "type": "official_announcement",
+      "primary": true,
+      "publication_date": "2026-12-16",
+      "accessed_on": "2026-12-18",
+      "notes": "Public release announcement and app rollout."
+    },
+    {
+      "id": "surf-dausos-github",
+      "title": "Dausos specification and repository index",
+      "publisher": "Surfshark",
+      "url": "https://github.com/surfshark/dausos",
+      "type": "source_repository",
+      "primary": true,
+      "publication_date": null,
+      "accessed_on": "2026-12-18",
+      "notes": "First public version v1.1.0. Links to the CC BY 4.0 specification and Apache-2.0 implementations."
+    },
+    {
+      "id": "surf-dausos-threat",
+      "title": "Dausos threat model",
+      "publisher": "Surfshark",
+      "url": "https://github.com/surfshark/dausos/blob/main/THREAT-MODEL.md",
+      "type": "official_technical",
+      "primary": true,
+      "publication_date": null,
+      "accessed_on": "2026-12-18",
+      "notes": "Protocol v1 trust assumptions, session isolation and explicit exclusion of concealment and blocking resistance."
+    },
+    {
+      "id": "surf-dausos-windows",
+      "title": "How to enable Dausos on Windows",
+      "publisher": "Surfshark",
+      "url": "https://support.surfshark.com/hc/en-us/articles/40578950822162-What-is-Dausos-the-new-VPN-protocol-and-how-do-I-enable-it-on-Windows",
+      "type": "official_support",
+      "primary": true,
+      "publication_date": null,
+      "accessed_on": "2026-12-18",
+      "notes": "December 7 guide identifies app version 7.0.0 and beta status."
+    },
+    {
+      "id": "surf-dausos-windows-tech",
+      "title": "Dausos on Windows",
+      "publisher": "Surfshark",
+      "url": "https://surfshark.com/blog/dausos-launched-on-windows",
+      "type": "official_technical",
+      "primary": true,
+      "publication_date": null,
+      "accessed_on": "2026-12-18",
+      "notes": "Windows kernel driver, AES-256 and macOS AEGIS-256X2."
+    },
+    {
+      "id": "surf-dausos-client",
+      "title": "Dausos client",
+      "publisher": "Surfshark",
+      "url": "https://github.com/surfshark/dausos-client",
+      "type": "source_repository",
+      "primary": true,
+      "publication_date": null,
+      "accessed_on": "2026-12-18",
+      "notes": "Client library. Apache-2.0."
+    },
+    {
+      "id": "surf-dausos-server",
+      "title": "Dausos server",
+      "publisher": "Surfshark",
+      "url": "https://github.com/surfshark/dausos-server",
+      "type": "source_repository",
+      "primary": true,
+      "publication_date": null,
+      "accessed_on": "2026-12-18",
+      "notes": "Server implementation. Apache-2.0."
+    },
+    {
+      "id": "surf-dausos-cli",
+      "title": "Dausos cli",
+      "publisher": "Surfshark",
+      "url": "https://github.com/surfshark/dausos-cli",
+      "type": "source_repository",
+      "primary": true,
+      "publication_date": null,
+      "accessed_on": "2026-12-18",
+      "notes": "Reference command-line client for Linux, macOS and Windows. Apache-2.0."
     },
     {
       "id": "surf-dausos-launch-2026",
@@ -531,14 +619,14 @@
     },
     {
       "id": "surf-dausos-support-2026",
-      "title": "What is Dausos and how do I enable it?",
+      "title": "How to enable Dausos on macOS",
       "publisher": "Surfshark",
-      "url": "https://support.surfshark.com/hc/en-us/articles/34333469217682-What-is-Dausos-the-new-VPN-protocol-and-how-do-I-enable-it",
+      "url": "https://support.surfshark.com/hc/en-us/articles/34333469217682-What-is-Dausos-the-new-VPN-protocol-and-how-do-I-enable-it-on-macOS",
       "type": "official_support",
       "primary": true,
       "publication_date": "2026-04-15",
-      "accessed_on": "2026-07-13",
-      "notes": "Confirms beta state and macOS App Store-only rollout at verification time."
+      "accessed_on": "2026-12-18",
+      "notes": "Updated December 7. Both macOS builds support the beta. The note about Windows beta testers is absent from the Windows guide."
     },
     {
       "id": "surf-dausos-tech-2026",

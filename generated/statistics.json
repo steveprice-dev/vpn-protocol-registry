@@ -9,7 +9,7 @@
     "adjacent": 5,
     "core": 20
   },
-  "as_of": "2026-08-14",
+  "as_of": "2026-12-18",
   "core_by_audit_status": {
     "no_public_protocol_audit_found": 15,
     "published_dedicated": 3,
@@ -24,12 +24,12 @@
   "core_by_platform": {
     "android": 16,
     "ios": 14,
-    "linux": 12,
+    "linux": 13,
     "macos": 16,
     "router": 6,
     "server": 2,
     "unknown": 2,
-    "windows": 17
+    "windows": 18
   },
   "core_by_post_quantum_status": {
     "none_documented": 13,
@@ -72,8 +72,8 @@
   },
   "core_by_source_status": {
     "base_only": 6,
-    "closed": 8,
-    "full": 3,
+    "closed": 7,
+    "full": 4,
     "partial": 3
   },
   "core_by_status": {
@@ -82,8 +82,8 @@
   },
   "core_rates": {
     "full_or_partial_source": {
-      "count": 6,
-      "percent": 30.0
+      "count": 7,
+      "percent": 35.0
     },
     "post_quantum_production_optional_or_claimed": {
       "count": 4,
@@ -96,9 +96,9 @@
   },
   "counting_policy": "Core-only for headline protocol statistics; adjacent technologies are reported separately.",
   "review_schedule": {
-    "due_within_30_days": 0,
-    "due_within_90_days": 22,
-    "overdue": 1
+    "due_within_30_days": 2,
+    "due_within_90_days": 3,
+    "overdue": 22
   },
   "totals": {
     "adjacent_records": 5,

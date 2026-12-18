@@ -23,7 +23,7 @@
 | [proton-protun](dossiers/proton-protun.md) | Proton Protocols (ProTUN) | Proton VPN | adjacent | protocol implementation | beta | full | no public protocol audit found | none documented | 2026-09-28 |
 | [proton-stealth](dossiers/proton-stealth.md) | Stealth | Proton VPN | core | branded protocol variant | active | partial | no public protocol audit found | none documented | 2026-10-13 |
 | [purevpn-quantum-keys](dossiers/purevpn-quantum-keys.md) | Quantum-resistant encryption keys | PureVPN | adjacent | cryptographic extension | active | closed | not applicable | claimed | 2027-01-09 |
-| [surfshark-dausos](dossiers/surfshark-dausos.md) | Dausos | Surfshark | core | tunnel protocol | beta | closed | published dedicated | production | 2026-08-13 |
+| [surfshark-dausos](dossiers/surfshark-dausos.md) | Dausos | Surfshark | core | tunnel protocol | beta | full | published dedicated | production | 2027-01-18 |
 | [tunnelbear-ghostbear](dossiers/tunnelbear-ghostbear.md) | GhostBear | TunnelBear | core | obfuscation transport | active | closed | published related | not applicable | 2026-10-13 |
 | [vyprvpn-chameleon](dossiers/vyprvpn-chameleon.md) | Chameleon | VyprVPN | core | branded protocol variant | active | base only | no public protocol audit found | none documented | 2026-10-13 |
 | [windscribe-stealth](dossiers/windscribe-stealth.md) | Stealth | Windscribe | core | branded protocol stack | active | base only | no public protocol audit found | none documented | 2026-10-13 |

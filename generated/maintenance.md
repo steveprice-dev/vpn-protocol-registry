@@ -4,7 +4,6 @@
 
 | ID | Name | Scope | State | Next review | Last verified | Basis |
 | --- | --- | --- | --- | --- | --- | --- |
-| surfshark-dausos | Dausos | core | beta | 2026-08-13 | 2026-07-13 | Launch, support, test methodology, technical update, latest beta update, and public Cure53 summary were checked. |
 | proton-protun | Proton Protocols (ProTUN) | adjacent | beta | 2026-09-28 | 2026-08-14 | Announcement, technical architecture, platform support, public source, release tags, dependency metadata, and a clean library build check were reviewed. |
 | adguard-trusttunnel | TrustTunnel | core | active | 2026-10-13 | 2026-07-13 | Current public repository and launch documentation were checked. |
 | amnezia-amneziawg | AmneziaWG | core | active | 2026-10-13 | 2026-07-13 | AmneziaWG 2.0 announcement, documentation, repositories, and related audit were checked. |
@@ -29,3 +28,4 @@
 | xvpn-everest | Everest | core | active | 2026-10-13 | 2026-07-13 | Current official X-VPN protocol documentation was checked. |
 | hideme-bolt | Bolt | adjacent | quietly maintained | 2027-01-09 | 2026-07-13 | Current product documentation still presents Bolt as a Windows feature. |
 | purevpn-quantum-keys | Quantum-resistant encryption keys | adjacent | unclear | 2027-01-09 | 2026-07-13 | The original provider announcement remains public, but a current detailed rollout statement was not located. |
+| surfshark-dausos | Dausos | core | beta | 2027-01-18 | 2026-12-18 | Reviewed the December release, public implementation and documentation, platform guides and March assessment summary. |

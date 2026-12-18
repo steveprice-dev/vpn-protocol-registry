@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 PROTOCOLS = DATA / "protocols"
 GENERATED = ROOT / "generated"
-AS_OF = "2026-08-14"
+AS_OF = "2026-12-18"
 
 
 def load_json(path: Path) -> Any:

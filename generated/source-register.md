@@ -50,9 +50,17 @@
 | proton-stealth-2022 | Proton VPN | official technical | 2022-10-06 | 2026-07-13 | [Defeat censorship with Stealth, our new VPN protocol](https://protonvpn.com/blog/stealth-vpn-protocol) |
 | purevpn-pq | PureVPN | official technical | unknown | 2026-07-13 | [Quantum-resistant encryption](https://www.purevpn.com/features/quantum-resistant-encryption) |
 | rfc9298 | IETF | standard | 2022-08-01 | 2026-07-13 | [RFC 9298: Proxying UDP in HTTP](https://www.rfc-editor.org/rfc/rfc9298) |
-| surf-dausos-audit-2026 | Cure53 | audit report | 2026-03-30 | 2026-07-13 | [Cure53 Security Assessment of Surfshark VPN Architecture and Crypto](https://surfshark.com/media/NOR-29-summary.pdf) |
+| surf-dausos-audit-2026 | Cure53 | audit report | 2026-03-30 | 2026-12-18 | [Cure53 Security Assessment of Surfshark VPN Architecture and Crypto](https://surfshark.com/media/NOR-29-summary.pdf) |
+| surf-dausos-open-2026 | Surfshark | official announcement | 2026-12-16 | 2026-12-18 | [Dausos is now open source](https://surfshark.com/blog/open-source-dausos) |
+| surf-dausos-github | Surfshark | source repository | unknown | 2026-12-18 | [Dausos specification and repository index](https://github.com/surfshark/dausos) |
+| surf-dausos-threat | Surfshark | official technical | unknown | 2026-12-18 | [Dausos threat model](https://github.com/surfshark/dausos/blob/main/THREAT-MODEL.md) |
+| surf-dausos-windows | Surfshark | official support | unknown | 2026-12-18 | [How to enable Dausos on Windows](https://support.surfshark.com/hc/en-us/articles/40578950822162-What-is-Dausos-the-new-VPN-protocol-and-how-do-I-enable-it-on-Windows) |
+| surf-dausos-windows-tech | Surfshark | official technical | unknown | 2026-12-18 | [Dausos on Windows](https://surfshark.com/blog/dausos-launched-on-windows) |
+| surf-dausos-client | Surfshark | source repository | unknown | 2026-12-18 | [Dausos client](https://github.com/surfshark/dausos-client) |
+| surf-dausos-server | Surfshark | source repository | unknown | 2026-12-18 | [Dausos server](https://github.com/surfshark/dausos-server) |
+| surf-dausos-cli | Surfshark | source repository | unknown | 2026-12-18 | [Dausos cli](https://github.com/surfshark/dausos-cli) |
 | surf-dausos-launch-2026 | Surfshark | official announcement | 2026-04-13 | 2026-07-13 | [Introducing Dausos](https://surfshark.com/blog/surfshark-launches-a-vpn-protocol) |
-| surf-dausos-support-2026 | Surfshark | official support | 2026-04-15 | 2026-07-13 | [What is Dausos and how do I enable it?](https://support.surfshark.com/hc/en-us/articles/34333469217682-What-is-Dausos-the-new-VPN-protocol-and-how-do-I-enable-it) |
+| surf-dausos-support-2026 | Surfshark | official support | 2026-04-15 | 2026-12-18 | [How to enable Dausos on macOS](https://support.surfshark.com/hc/en-us/articles/34333469217682-What-is-Dausos-the-new-VPN-protocol-and-how-do-I-enable-it-on-macOS) |
 | surf-dausos-tech-2026 | Surfshark | official technical | 2026-04-13 | 2026-07-13 | [Dausos protocol technical overview](https://surfshark.com/media/Dausos_protocol_technical_overview.pdf) |
 | surf-dausos-test-2026 | TechRadar | independent test | 2026-04-17 | 2026-07-13 | [Surfshark fixes broken post-quantum VPN protocol after testing](https://www.techradar.com/vpn/vpn-services/surfshark-fixes-broken-post-quantum-vpn-protocol-after-techradar-investigation) |
 | surf-dausos-update-2026 | Surfshark | official announcement | 2026-06-17 | 2026-07-13 | [Dausos now connects more reliably on strict networks](https://surfshark.com/blog/dausos-connectivity-update) |
